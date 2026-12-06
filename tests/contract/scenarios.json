@@ -1,0 +1,2760 @@
+[
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/health",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/config",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/settings",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/catalog/products",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/catalog/bundles",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/delivery/restrictions",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/schedule",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/search",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/search?q=lamb",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/search?q=chicken%20tikka",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/search?q=vegan",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/session",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/nope",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/account/orders",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/orders/CC-24798",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/orders/NOPE-1",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "dy9 8du"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "IV27 4AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "BT1 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "nope"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": ""
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "GET",
+  "path": "/api/session",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "DELETE",
+  "path": "/api/postcode",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": []
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": null
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": "x"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    null
+   ]
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {}
+   ]
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "type": "product",
+     "productId": "abc",
+     "qty": -3
+    }
+   ]
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 1
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 3
+    },
+    {
+     "key": "p2",
+     "type": "product",
+     "productId": 2,
+     "variantId": "single",
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "promoCode": "welcome10"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 3
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "promoCode": "BOGUS"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 1
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "promoCode": "WELCOME10"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 20
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 5
+    }
+   ]
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 5
+    }
+   ],
+   "fulfilment": "collection",
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 5
+    }
+   ],
+   "fulfilment": "pigeon",
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p40",
+     "type": "product",
+     "productId": 40,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p40",
+     "type": "product",
+     "productId": 40,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p45",
+     "type": "product",
+     "productId": 45,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p45",
+     "type": "product",
+     "productId": 45,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p50",
+     "type": "product",
+     "productId": 50,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p50",
+     "type": "product",
+     "productId": 50,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p55",
+     "type": "product",
+     "productId": 55,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p55",
+     "type": "product",
+     "productId": 55,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p60",
+     "type": "product",
+     "productId": 60,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p60",
+     "type": "product",
+     "productId": 60,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p65",
+     "type": "product",
+     "productId": 65,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p65",
+     "type": "product",
+     "productId": 65,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p70",
+     "type": "product",
+     "productId": 70,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p70",
+     "type": "product",
+     "productId": 70,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p73",
+     "type": "product",
+     "productId": 73,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p73",
+     "type": "product",
+     "productId": 73,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p999",
+     "type": "product",
+     "productId": 999,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p999",
+     "type": "product",
+     "productId": 999,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 1,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 2,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 3,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 4,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 5,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 6,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/forms/newsletter",
+  "body": {
+   "email": "bad"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/forms/newsletter",
+  "body": {
+   "email": "news@example.test",
+   "consent": true
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/forms/contact",
+  "body": {
+   "name": "x",
+   "email": "bad",
+   "message": "short"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/forms/contact",
+  "body": {
+   "name": "Ann",
+   "email": "ann@example.test",
+   "message": "Hello there, a question."
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/forms/other",
+  "body": {},
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "demo@currycrafted.test",
+   "password": "wrong"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "nobody@currycrafted.test",
+   "password": "wrong"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "bad",
+   "password": ""
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/auth/register",
+  "body": {
+   "name": "A",
+   "email": "bad",
+   "phone": "1",
+   "password": "short",
+   "confirmPassword": "x",
+   "referralCode": "NOPE"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/auth/register",
+  "body": {
+   "name": "Demo",
+   "email": "demo@currycrafted.test",
+   "phone": "07700 900000",
+   "password": "longenough",
+   "confirmPassword": "longenough"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {},
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {
+   "idempotencyKey": "abcdefghijklmnop",
+   "customer": {
+    "name": "Ann Test",
+    "email": "ann@example.test",
+    "phone": "07700 900111"
+   },
+   "address": {
+    "line1": "1 High St",
+    "city": "Stourbridge",
+    "postcode": "DY8 1AB"
+   },
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 1
+    }
+   ],
+   "expectedTotalPence": 1
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {
+   "idempotencyKey": "abcdefghijklmnoq",
+   "customer": {
+    "name": "Ann Test",
+    "email": "ann@example.test",
+    "phone": "07700 900111"
+   },
+   "address": {
+    "line1": "1 High St",
+    "city": "Stourbridge",
+    "postcode": "DY8 1AB"
+   },
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "expectedTotalPence": 1
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {
+   "idempotencyKey": "abcdefghijklmnor",
+   "customer": {
+    "name": "Ann Test",
+    "email": "ann@example.test",
+    "phone": "07700 900111"
+   },
+   "fulfilment": "collection",
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "expectedTotalPence": 3180,
+   "collectionDate": "1999-01-01",
+   "collectionSlotId": "am"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon0",
+  "method": "POST",
+  "path": "/api/checkout/pay",
+  "body": {
+   "reference": "CC-NOPE"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "Demo@CurryCrafted.test",
+   "password": "Curry1234!"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/session",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/account/addresses",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/account/orders",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/account/rewards",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/orders/CC-24798",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/orders/cc-24817",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/orders/CC-24817/reorder",
+  "body": {},
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "DY9 8DU"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/orders/CC-24798/reorder",
+  "body": {},
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/orders/CC-NOPE/reorder",
+  "body": {},
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "redeemPoints": 100
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "redeemPoints": 5000
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/account/addresses",
+  "body": {
+   "action": "create",
+   "line1": "x",
+   "city": "",
+   "postcode": "zz"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/account/details",
+  "body": {
+   "name": "D",
+   "email": "x",
+   "phone": "1"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/account/password",
+  "body": {
+   "currentPassword": "bad",
+   "newPassword": "short"
+  },
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "POST",
+  "path": "/api/auth/logout",
+  "body": {},
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "demo0",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "frozen": false,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/health",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/config",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/settings",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/catalog/products",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/catalog/bundles",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/delivery/restrictions",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/schedule",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/search",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/search?q=lamb",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/search?q=chicken%20tikka",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/search?q=vegan",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/session",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/nope",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/account/orders",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/orders/CC-24798",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/orders/NOPE-1",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "dy9 8du"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "IV27 4AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "BT1 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "nope"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": ""
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "GET",
+  "path": "/api/session",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "DELETE",
+  "path": "/api/postcode",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": []
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": null
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": "x"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    null
+   ]
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {}
+   ]
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "type": "product",
+     "productId": "abc",
+     "qty": -3
+    }
+   ]
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 1
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 3
+    },
+    {
+     "key": "p2",
+     "type": "product",
+     "productId": 2,
+     "variantId": "single",
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "promoCode": "welcome10"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 3
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "promoCode": "BOGUS"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 1
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "promoCode": "WELCOME10"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 20
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 5
+    }
+   ]
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 5
+    }
+   ],
+   "fulfilment": "collection",
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 5
+    }
+   ],
+   "fulfilment": "pigeon",
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p40",
+     "type": "product",
+     "productId": 40,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p40",
+     "type": "product",
+     "productId": 40,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p45",
+     "type": "product",
+     "productId": 45,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p45",
+     "type": "product",
+     "productId": 45,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p50",
+     "type": "product",
+     "productId": 50,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p50",
+     "type": "product",
+     "productId": 50,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p55",
+     "type": "product",
+     "productId": 55,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p55",
+     "type": "product",
+     "productId": 55,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p60",
+     "type": "product",
+     "productId": 60,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p60",
+     "type": "product",
+     "productId": 60,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p65",
+     "type": "product",
+     "productId": 65,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p65",
+     "type": "product",
+     "productId": 65,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p70",
+     "type": "product",
+     "productId": 70,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p70",
+     "type": "product",
+     "productId": 70,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p73",
+     "type": "product",
+     "productId": 73,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p73",
+     "type": "product",
+     "productId": 73,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p999",
+     "type": "product",
+     "productId": 999,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "SW1A 1AA"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p999",
+     "type": "product",
+     "productId": 999,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "JE2 3AB"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 1,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 2,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 3,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 4,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 5,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "b1",
+     "type": "bundle",
+     "bundleId": 6,
+     "selections": [
+      {
+       "productId": 1,
+       "qty": 1
+      },
+      {
+       "productId": 10,
+       "qty": 1
+      }
+     ],
+     "qty": 2
+    }
+   ],
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/forms/newsletter",
+  "body": {
+   "email": "bad"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/forms/newsletter",
+  "body": {
+   "email": "news@example.test",
+   "consent": true
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/forms/contact",
+  "body": {
+   "name": "x",
+   "email": "bad",
+   "message": "short"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/forms/contact",
+  "body": {
+   "name": "Ann",
+   "email": "ann@example.test",
+   "message": "Hello there, a question."
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/forms/other",
+  "body": {},
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "demo@currycrafted.test",
+   "password": "wrong"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "nobody@currycrafted.test",
+   "password": "wrong"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "bad",
+   "password": ""
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/auth/register",
+  "body": {
+   "name": "A",
+   "email": "bad",
+   "phone": "1",
+   "password": "short",
+   "confirmPassword": "x",
+   "referralCode": "NOPE"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/auth/register",
+  "body": {
+   "name": "Demo",
+   "email": "demo@currycrafted.test",
+   "phone": "07700 900000",
+   "password": "longenough",
+   "confirmPassword": "longenough"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {},
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {
+   "idempotencyKey": "abcdefghijklmnop",
+   "customer": {
+    "name": "Ann Test",
+    "email": "ann@example.test",
+    "phone": "07700 900111"
+   },
+   "address": {
+    "line1": "1 High St",
+    "city": "Stourbridge",
+    "postcode": "DY8 1AB"
+   },
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 1
+    }
+   ],
+   "expectedTotalPence": 1
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {
+   "idempotencyKey": "abcdefghijklmnoq",
+   "customer": {
+    "name": "Ann Test",
+    "email": "ann@example.test",
+    "phone": "07700 900111"
+   },
+   "address": {
+    "line1": "1 High St",
+    "city": "Stourbridge",
+    "postcode": "DY8 1AB"
+   },
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "expectedTotalPence": 1
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/checkout",
+  "body": {
+   "idempotencyKey": "abcdefghijklmnor",
+   "customer": {
+    "name": "Ann Test",
+    "email": "ann@example.test",
+    "phone": "07700 900111"
+   },
+   "fulfilment": "collection",
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "expectedTotalPence": 3180,
+   "collectionDate": "1999-01-01",
+   "collectionSlotId": "am"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "anon1",
+  "method": "POST",
+  "path": "/api/checkout/pay",
+  "body": {
+   "reference": "CC-NOPE"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "body": {
+   "email": "Demo@CurryCrafted.test",
+   "password": "Curry1234!"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/session",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/account/addresses",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/account/orders",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/account/rewards",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/orders/CC-24798",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/orders/cc-24817",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/orders/CC-24817/reorder",
+  "body": {},
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/postcode",
+  "body": {
+   "postcode": "DY9 8DU"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/orders/CC-24798/reorder",
+  "body": {},
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/orders/CC-NOPE/reorder",
+  "body": {},
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "redeemPoints": 100
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/cart/quote",
+  "body": {
+   "lines": [
+    {
+     "key": "p1",
+     "type": "product",
+     "productId": 1,
+     "variantId": "single",
+     "qty": 4
+    }
+   ],
+   "postcode": "DY9 8DU",
+   "redeemPoints": 5000
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/account/addresses",
+  "body": {
+   "action": "create",
+   "line1": "x",
+   "city": "",
+   "postcode": "zz"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/account/details",
+  "body": {
+   "name": "D",
+   "email": "x",
+   "phone": "1"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/account/password",
+  "body": {
+   "currentPassword": "bad",
+   "newPassword": "short"
+  },
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "POST",
+  "path": "/api/auth/logout",
+  "body": {},
+  "frozen": true,
+  "note": ""
+ },
+ {
+  "jar": "demo1",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "frozen": true,
+  "note": ""
+ }
+]

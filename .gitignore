@@ -1,0 +1,17 @@
+# Secrets: the real .env never goes into Git (copy .env.example instead).
+.env
+.env.*
+!.env.example
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments and tool caches
+.venv
+.pytest_cache/
+.ruff_cache/

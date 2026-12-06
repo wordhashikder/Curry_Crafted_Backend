@@ -1,0 +1,11 @@
+from fastapi import APIRouter
+
+from app.api.v1 import account, auth, checkout, public
+from app.api.v1.admin import routes as admin
+
+api_router = APIRouter(prefix="/api/v1")
+api_router.include_router(public.router, tags=["public"])
+api_router.include_router(auth.router, tags=["customer auth"])
+api_router.include_router(account.router, tags=["account"])
+api_router.include_router(checkout.router, tags=["checkout"])
+api_router.include_router(admin.router, tags=["admin"])
