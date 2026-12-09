@@ -63,7 +63,7 @@ async def test_postcodes(client):
 
 async def test_quote_ignores_client_prices_and_enforces_minimum(client):
     b = Browser(client)
-    chilled = next(p for p in await products(b) if p["range"] == "chilled" and p["available"])
+    chilled = next(p for p in await products(b) if p["range"] in ("chilled", "both") and p["available"])
     q = (await b.call("POST", "/api/cart/quote", {"lines": [{**line(chilled, 1), "unitPricePence": 1}], "postcode": "DY9 8DU"})).json()["quote"]
     assert q["subtotalPence"] == chilled["variants"][0]["pricePence"]
     assert q["canCheckout"] is False
@@ -91,7 +91,7 @@ async def test_register_checkout_pay_earns_points_and_notifies(client):
         {"name": "New Person", "email": email, "phone": "07700 900789", "password": "longenough1", "confirmPassword": "longenough1", "referralCode": "DEMO-CURRY"},
     )
     assert r.status_code == 200
-    chilled = next(p for p in await products(b) if p["range"] == "chilled" and p["available"])
+    chilled = next(p for p in await products(b) if p["range"] in ("chilled", "both") and p["available"])
     lines = [line(chilled, 4)]
     quote = (await b.call("POST", "/api/cart/quote", {"lines": lines, "postcode": "DY8 1AB"})).json()["quote"]
     day = next(d for d in (await b.call("GET", "/api/schedule")).json()["schedule"]["chilled"] if d["open"])
@@ -129,8 +129,8 @@ async def test_register_checkout_pay_earns_points_and_notifies(client):
 async def test_collection_order_without_address_keeps_postcode(client):
     b = Browser(client)
     all_products = await products(b)
-    chilled = next(p for p in all_products if p["range"] == "chilled" and p["available"])
-    frozen = next(p for p in all_products if p["range"] == "frozen" and p["available"])
+    chilled = next(p for p in all_products if p["range"] in ("chilled", "both") and p["available"])
+    frozen = next(p for p in all_products if p["id"] != chilled["id"] and p["range"] in ("frozen", "both") and p["available"])
     slot = await first_bookable(b)
     lines = [line(chilled, 1), line(frozen, 1)]
     quote = (await b.call("POST", "/api/cart/quote", {"lines": lines, "fulfilment": "collection"})).json()["quote"]
@@ -160,7 +160,7 @@ async def test_collection_order_without_address_keeps_postcode(client):
 
 async def test_collection_slot_capacity(client):
     b = Browser(client)
-    chilled = next(p for p in await products(b) if p["range"] == "chilled" and p["available"])
+    chilled = next(p for p in await products(b) if p["range"] in ("chilled", "both") and p["available"])
     lines = [line(chilled, 1)]
     total = (await b.call("POST", "/api/cart/quote", {"lines": lines, "fulfilment": "collection"})).json()["quote"]["totalPence"]
     slot = await first_bookable(b, 3)
@@ -183,7 +183,7 @@ async def test_collection_lead_time(client, monkeypatch):
 
 async def test_delivery_orders_need_an_address(client):
     b = Browser(client)
-    chilled = next(p for p in await products(b) if p["range"] == "chilled" and p["available"])
+    chilled = next(p for p in await products(b) if p["range"] in ("chilled", "both") and p["available"])
     r = await b.call(
         "POST", "/api/checkout", {"lines": [line(chilled, 5)], "customer": CUSTOMER, "idempotencyKey": key(), "address": {"line1": "", "line2": "", "city": "", "postcode": ""}}
     )
@@ -191,13 +191,28 @@ async def test_delivery_orders_need_an_address(client):
 
 
 async def test_frozen_range_off_hides_and_blocks_frozen(client):
+    from sqlalchemy import update
+
+    from app.core.database import session_factory
+    from app.models import Product
+
     b = Browser(client)
-    frozen = next(p for p in await products(b) if p["range"] == "frozen")
-    override_site_settings(SiteSettings(frozen_range_enabled=False))
-    listed = await products(b)
-    assert all(p["range"] == "chilled" for p in listed)
-    assert all(x["range"] == "chilled" for x in (await b.call("GET", "/api/catalog/bundles")).json()["bundles"])
-    assert (await b.call("GET", "/api/delivery/restrictions")).json()["restrictions"] == []
-    q = (await b.call("POST", "/api/cart/quote", {"lines": [line(frozen, 4)], "postcode": "SW1A 1AA"})).json()["quote"]
-    assert q["canCheckout"] is False and "frozen range" in q["lines"][0]["issue"]
-    assert (await b.call("GET", "/api/settings")).json() == {"settings": {"frozenRangeEnabled": False}}
+    target = (await products(b))[0]
+    # Temporarily set one product to frozen-only to verify Frozen-off hiding & blocking while 'both' stays live.
+    async with session_factory()() as s:
+        await s.execute(update(Product).where(Product.id == target["id"]).values(range="frozen"))
+        await s.commit()
+    try:
+        override_site_settings(SiteSettings(frozen_range_enabled=False))
+        listed = await products(b)
+        assert all(p["range"] in ("chilled", "both") for p in listed)
+        assert all(p["id"] != target["id"] for p in listed)
+        assert all(x["range"] == "chilled" for x in (await b.call("GET", "/api/catalog/bundles")).json()["bundles"])
+        assert (await b.call("GET", "/api/delivery/restrictions")).json()["restrictions"] == []
+        q = (await b.call("POST", "/api/cart/quote", {"lines": [line(target, 4)], "postcode": "SW1A 1AA"})).json()["quote"]
+        assert q["canCheckout"] is False and "frozen range" in q["lines"][0]["issue"]
+        assert (await b.call("GET", "/api/settings")).json() == {"settings": {"frozenRangeEnabled": False}}
+    finally:
+        async with session_factory()() as s:
+            await s.execute(update(Product).where(Product.id == target["id"]).values(range="both"))
+            await s.commit()

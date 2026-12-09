@@ -77,7 +77,7 @@ async def build_quote(
             if ctx.frozen_enabled or id_ is None:
                 return None
             pool = product_rows if type_ == "product" else bundle_rows
-            rec = next((x for x in pool if x.id == id_ and x.active), None)
+            rec = next((x for x in pool if x.id == id_ and x.active and getattr(x, "status", "published") == "published"), None)
             if not rec or rec.range != "frozen":
                 return None
             return {**gone, "refId": rec.id, "name": rec.name, "image": rec.image, "issue": "Our frozen range isn't available right now. Remove this item to continue."}
@@ -95,7 +95,18 @@ async def build_quote(
             if not p["available"]:
                 issue = "Currently unavailable. Remove this item to continue."
             elif wanted > p["maxPerOrder"]:
-                issue = f"Limited to {p['maxPerOrder']} per order."
+                row = next((x for x in product_rows if x.id == p["id"]), None)
+                low_stock = row is not None and row.stock_tracked and row.stock_qty < row.max_per_order
+                issue = f"Only {p['maxPerOrder']} left in stock." if low_stock else f"Limited to {p['maxPerOrder']} per order."
+            effective_range = p["range"]
+            if effective_range == "both":
+                requested_range = raw.get("range")
+                if requested_range in ("chilled", "frozen") and (requested_range == "chilled" or ctx.frozen_enabled):
+                    effective_range = requested_range
+                elif ctx.frozen_enabled and pc and not pc["chilled"] and pc["frozen"]:
+                    effective_range = "frozen"
+                else:
+                    effective_range = "chilled"
             out.append(
                 {
                     "key": key,
@@ -104,7 +115,7 @@ async def build_quote(
                     "slug": p["slug"],
                     "name": p["name"],
                     "image": p["image"],
-                    "range": p["range"],
+                    "range": effective_range,
                     "variantId": variant["id"] if variant else None,
                     "variantLabel": variant["label"] if variant else None,
                     "qty": qty,
@@ -123,32 +134,122 @@ async def build_quote(
             if not b:
                 out.append(frozen_off(kind, bid) or gone)
                 continue
-            mains = sides = 0
             problem = None
-            contents = []
+            contents: list[dict[str, Any]] = []
+            upgrade_pence = 0
+            addon_pence = 0
+            cfg = b.get("config")
             selections = raw.get("selections")
-            for sel in selections if isinstance(selections, list) else []:
-                if not is_object(sel):
-                    continue
-                sel_qty = whole(sel.get("qty"))
-                if sel_qty is None or sel_qty <= 0:
-                    continue
-                spid = whole(sel.get("productId"))
-                product = product_by_id.get(spid if spid is not None else -1)
-                if not product or not product["available"] or product["category"] in (DESSERT_CATEGORY, DRINK_CATEGORY):
-                    problem = "A dish in this bundle is no longer available. Rebuild the bundle to continue."
-                    continue
-                # Bundles are never mixed-range: chilled and frozen are fulfilled separately.
-                if product["range"] != b["range"]:
-                    problem = f"This is a {b['range']} bundle and can only contain {b['range']} dishes."
-                    continue
-                if product["category"] in MAIN_CATEGORIES:
-                    mains += sel_qty
-                else:
-                    sides += sel_qty
-                contents.append({"productId": product["id"], "name": product["name"], "qty": sel_qty})
-            if not problem and (mains != b["mainsCount"] or sides != b["sidesCount"]):
-                problem = f"This bundle needs exactly {count(b['mainsCount'], 'main')} and {count(b['sidesCount'], 'side')}."
+
+            if cfg:
+                # Structured Chilled Curry Company-style bundle: fixed staples + required steps (with upgrades) + optional add-ons.
+                for fx in cfg.get("fixedItems") or []:
+                    contents.append({"productId": fx["productId"], "name": fx["name"], "qty": fx["qty"], "included": True})
+
+                steps = cfg.get("steps") or []
+                step_counts: dict[str, int] = {st["id"]: 0 for st in steps}
+                step_opt_map: dict[tuple[str, int], dict[str, Any]] = {}
+                pid_to_step: dict[int, tuple[str, dict[str, Any]]] = {}
+                for st in steps:
+                    for opt in st.get("options") or []:
+                        step_opt_map[(st["id"], opt["productId"])] = opt
+                        pid_to_step[opt["productId"]] = (st["id"], opt)
+
+                for sel in selections if isinstance(selections, list) else []:
+                    if not is_object(sel):
+                        continue
+                    sel_qty = whole(sel.get("qty"))
+                    if sel_qty is None or sel_qty <= 0:
+                        continue
+                    spid = whole(sel.get("productId"))
+                    if spid is None:
+                        continue
+                    sid = sel.get("stepId") if isinstance(sel.get("stepId"), str) else None
+                    opt = step_opt_map.get((sid, spid)) if sid else None
+                    if not opt and spid in pid_to_step:
+                        sid, opt = pid_to_step[spid]
+                    if not opt or not sid or not opt["available"]:
+                        problem = "A dish in this bundle is no longer available. Rebuild the bundle to continue."
+                        continue
+                    step_counts[sid] += sel_qty
+                    surcharge = int(opt.get("surchargePence", 0))
+                    upgrade_pence += surcharge * sel_qty
+                    entry: dict[str, Any] = {"productId": opt["productId"], "name": opt["name"], "qty": sel_qty}
+                    if surcharge > 0:
+                        entry["surchargePence"] = surcharge
+                    contents.append(entry)
+
+                if not problem:
+                    for st in steps:
+                        if step_counts[st["id"]] != st["requiredQty"]:
+                            problem = f"{st['title']} requires exactly {st['requiredQty']} selection{'s' if st['requiredQty'] != 1 else ''}."
+                            break
+
+                # Optional paid add-ons
+                addon_defs = {a["id"]: a for a in cfg.get("addons") or []}
+                raw_addons = raw.get("addons")
+                for ra in raw_addons if isinstance(raw_addons, list) else []:
+                    if not is_object(ra):
+                        continue
+                    aid = ra.get("addonId")
+                    adef = addon_defs.get(aid) if isinstance(aid, str) else None
+                    if not adef:
+                        problem = "An add-on in this bundle is no longer available."
+                        continue
+                    opt_by_pid = {o["productId"]: o for o in adef.get("options") or []}
+                    picked_qty = 0
+                    for it in ra.get("items") if isinstance(ra.get("items"), list) else []:
+                        if not is_object(it):
+                            continue
+                        iqty = whole(it.get("qty"))
+                        ipid = whole(it.get("productId"))
+                        if iqty is None or iqty <= 0 or ipid is None:
+                            continue
+                        aopt = opt_by_pid.get(ipid)
+                        if not aopt or not aopt["available"]:
+                            problem = "An add-on item in this bundle is no longer available."
+                            continue
+                        picked_qty += iqty
+                        contents.append({"productId": aopt["productId"], "name": aopt["name"], "qty": iqty, "addon": adef["title"]})
+                    if not problem and picked_qty != adef["requiredQty"]:
+                        problem = f"{adef['title']} requires exactly {adef['requiredQty']} item{'s' if adef['requiredQty'] != 1 else ''}."
+                    addon_pence += int(adef["pricePence"])
+
+                unit_price = b["pricePence"] + upgrade_pence + addon_pence
+                total_items = sum(c["qty"] for c in contents)
+                extra_parts = []
+                if upgrade_pence:
+                    extra_parts.append(f"+{format_price(upgrade_pence)} upgrades")
+                if addon_pence:
+                    extra_parts.append(f"+{format_price(addon_pence)} add-ons")
+                variant_label = f"{count(total_items, 'item')}" + (f" · {', '.join(extra_parts)}" if extra_parts else "")
+            else:
+                mains = sides = 0
+                for sel in selections if isinstance(selections, list) else []:
+                    if not is_object(sel):
+                        continue
+                    sel_qty = whole(sel.get("qty"))
+                    if sel_qty is None or sel_qty <= 0:
+                        continue
+                    spid = whole(sel.get("productId"))
+                    product = product_by_id.get(spid if spid is not None else -1)
+                    if not product or not product["available"] or product["category"] in (DESSERT_CATEGORY, DRINK_CATEGORY):
+                        problem = "A dish in this bundle is no longer available. Rebuild the bundle to continue."
+                        continue
+                    # Bundles are never mixed-range: chilled and frozen are fulfilled separately.
+                    if product["range"] not in (b["range"], "both"):
+                        problem = f"This is a {b['range']} bundle and can only contain {b['range']} dishes."
+                        continue
+                    if product["category"] in MAIN_CATEGORIES:
+                        mains += sel_qty
+                    else:
+                        sides += sel_qty
+                    contents.append({"productId": product["id"], "name": product["name"], "qty": sel_qty})
+                if not problem and (mains != b["mainsCount"] or sides != b["sidesCount"]):
+                    problem = f"This bundle needs exactly {count(b['mainsCount'], 'main')} and {count(b['sidesCount'], 'side')}."
+                unit_price = b["pricePence"]
+                variant_label = f"{count(b['mainsCount'], 'main')} + {count(b['sidesCount'], 'side')}"
+
             qty = min(wanted, 6)
             out.append(
                 {
@@ -160,11 +261,14 @@ async def build_quote(
                     "image": b["image"],
                     "range": b["range"],
                     "variantId": None,
-                    "variantLabel": f"{count(b['mainsCount'], 'main')} + {count(b['sidesCount'], 'side')}",
+                    "variantLabel": variant_label,
                     "qty": qty,
                     "maxQty": 6,
-                    "unitPricePence": b["pricePence"],
-                    "lineTotalPence": b["pricePence"] * qty,
+                    "unitPricePence": unit_price,
+                    "lineTotalPence": unit_price * qty,
+                    "basePricePence": b["pricePence"],
+                    "upgradePence": upgrade_pence,
+                    "addonPence": addon_pence,
                     "purchasable": not problem,
                     "eligible": True,
                     "issue": problem,

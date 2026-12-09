@@ -16,6 +16,7 @@ from app.services.catalog import check_postcode, get_bundles, get_products
 from app.services.pricing import build_quote
 from app.services.rewards import reward_balance
 from app.services.schedule import collection_slots_taken, get_chilled_dates, get_collection_dates, get_frozen_estimate, slots_taken
+from app.services.stock import take_stock
 from app.utils.coerce import EMAIL_RE, PHONE_RE, Json, num, obj, text, whole
 from app.utils.dates import add_months, iso
 
@@ -98,6 +99,8 @@ async def create_order(ctx: Ctx, body: Json, customer: Customer | None) -> dict[
         raise ApiError(quote["blockers"][0] if quote["blockers"] else "Your basket can't be checked out yet.", 409, {"quote": quote})
     if num(body.get("expectedTotalPence")) != quote["totalPence"]:
         raise ApiError("Prices or delivery charges have changed since you last reviewed your order. Please review the updated total.", 409, {"quote": quote})
+    # Tracked stock is taken now, in this transaction, so the last portions can't be sold twice.
+    await take_stock(ctx, quote["lines"])
 
     chilled_date = slot_id = slot_label = None
     collection_date = collection_slot_id = collection_slot_label = None

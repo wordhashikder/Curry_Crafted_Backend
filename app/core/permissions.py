@@ -10,11 +10,15 @@ ROLES = [SUPER_ADMIN, "Operations Manager", "Product Manager", "Finance Manager"
 VIEW_DASHBOARD = "view_dashboard"
 MANAGE_SETTINGS = "manage_settings"
 MANAGE_MEDIA = "manage_media"
+MANAGE_PRODUCTS = "manage_products"  # view, create, edit, activate / deactivate, upload product images
+DELETE_PRODUCTS = "delete_products"  # permanent deletion
 
 CAPABILITIES: dict[str, set[str]] = {
     VIEW_DASHBOARD: set(ROLES),
     MANAGE_SETTINGS: {SUPER_ADMIN},
     MANAGE_MEDIA: {SUPER_ADMIN},
+    MANAGE_PRODUCTS: {SUPER_ADMIN, "Product Manager"},
+    DELETE_PRODUCTS: {SUPER_ADMIN},
 }
 
 

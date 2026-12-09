@@ -29,4 +29,4 @@ class Ctx:
         return self.settings.frozen_range_enabled
 
     def range_live(self, range_: str) -> bool:
-        return range_ == "chilled" or self.frozen_enabled
+        return range_ in ("chilled", "both") or self.frozen_enabled

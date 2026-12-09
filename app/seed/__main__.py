@@ -21,9 +21,10 @@ from app.core.config import get_settings
 from app.core.database import dispose_engine, session_factory
 from app.core.permissions import SUPER_ADMIN
 from app.core.security import hash_password
-from app.models import Bundle, ChilledPostcode, FrozenRestriction, Product, PromoCode, SiteSetting, Staff
+from app.models import Bundle, ChilledPostcode, DeletedProduct, FrozenRestriction, Product, PromoCode, SiteSetting, Staff
 from app.seed.demo import seed_demo
 from app.services.image_map import apply_map
+from app.services.products_admin import assign_missing_skus
 from app.services.settings import FROZEN_RANGE_KEY, STORE_CONFIG_KEY
 from app.utils.dates import utcnow
 
@@ -43,7 +44,8 @@ async def seed() -> dict[str, int]:
         if not await s.get(SiteSetting, FROZEN_RANGE_KEY):
             s.add(SiteSetting(key=FROZEN_RANGE_KEY, value=False, updated_by="seed"))
 
-        existing = set((await s.scalars(select(Product.slug))).all())
+        # Products deleted in the admin stay deleted: the seed never brings them back.
+        existing = set((await s.scalars(select(Product.slug))).all()) | set((await s.scalars(select(DeletedProduct.slug))).all())
         n = 0
         for p in data["products"]:
             if p["slug"] in existing:
@@ -74,10 +76,15 @@ async def seed() -> dict[str, int]:
                     popularity=p["popularity"],
                     featured=p["featured"],
                     created_at=now - timedelta(days=p["daysAgo"]),
+                    image_alt=p["name"],
+                    allergen_notes=p.get("allergenNotes", ""),
                 )
             )
             n += 1
         added["products"] = n
+        if n:
+            await s.flush()
+            await assign_missing_skus(s)
 
         existing = set((await s.scalars(select(Bundle.slug))).all())
         new_bundles = [b for b in data["bundles"] if b["slug"] not in existing]
@@ -86,6 +93,7 @@ async def seed() -> dict[str, int]:
                 Bundle(
                     slug=b["slug"],
                     name=b["name"],
+                    tagline=b.get("tagline", ""),
                     description=b["description"],
                     image=b["image"],
                     range=b["range"],
@@ -93,6 +101,8 @@ async def seed() -> dict[str, int]:
                     mains_count=b["mainsCount"],
                     sides_count=b["sidesCount"],
                     price_pence=b["pricePence"],
+                    original_price_pence=b.get("originalPricePence", 0),
+                    config=b.get("config"),
                     sort_order=b["sortOrder"],
                 )
             )

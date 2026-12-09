@@ -15,7 +15,7 @@ MAIN_CATEGORIES = ["chicken", "lamb", "vegetarian"]
 
 
 def product_dto(p: Product) -> dict[str, Any]:
-    return {
+    dto: dict[str, Any] = {
         "id": p.id,
         "slug": p.slug,
         "name": p.name,
@@ -31,6 +31,8 @@ def product_dto(p: Product) -> dict[str, Any]:
         "ingredients": p.ingredients,
         "allergens": p.allergens,
         "mayContain": p.may_contain,
+        "allergenNotes": p.allergen_notes or "",
+        "packSize": p.variants[0]["label"] if p.variants else "Pack · 500g",
         "nutrition": p.nutrition,
         "storage": p.storage,
         "preparation": p.preparation,
@@ -39,10 +41,25 @@ def product_dto(p: Product) -> dict[str, Any]:
         "popularity": p.popularity,
         "featured": p.featured,
         "pricePence": p.variants[0]["pricePence"] if p.variants else 0,
-        # Listed products can still be un-purchasable (out of stock).
-        "available": bool(p.active and p.in_stock and p.variants),
+        # Listed products can still be un-purchasable (marked unavailable, or tracked stock has run out).
+        "available": bool(p.active and p.in_stock and p.variants and not (p.stock_tracked and p.stock_qty <= 0)),
         "createdAt": iso(p.created_at),
+        # Set from the admin Products module.
+        "sku": p.sku,
+        "imageAlt": p.image_alt or p.name,
+        "bestseller": p.bestseller,
+        "related": list(p.related or []),
+        "addons": list(p.addons or []),
     }
+    if p.stock_tracked:
+        # Never let a basket ask for more than is left.
+        dto["maxPerOrder"] = max(0, min(p.max_per_order, p.stock_qty))
+    return dto
+
+
+def is_listed(p: Product) -> bool:
+    """On the website: active and published. (The Frozen range switch is applied separately, per request.)"""
+    return bool(p.active and p.status == "published")
 
 
 async def all_product_rows(ctx: Ctx) -> list[Product]:
@@ -58,29 +75,127 @@ async def all_bundle_rows(ctx: Ctx) -> list[Bundle]:
 
 
 async def get_products(ctx: Ctx) -> list[dict[str, Any]]:
-    """Active products for live ranges, most popular first (frozen hidden while the Frozen range is OFF)."""
+    """Active, published products for live ranges, most popular first (frozen hidden while the Frozen range is OFF)."""
     if "products" not in ctx.cache:
-        rows = [p for p in await all_product_rows(ctx) if p.active and ctx.range_live(p.range)]
+        rows = [p for p in await all_product_rows(ctx) if is_listed(p) and ctx.range_live(p.range)]
         dtos = [product_dto(p) for p in rows]
         dtos.sort(key=lambda p: -p["popularity"])  # stable, like Array.prototype.sort
         ctx.cache["products"] = dtos
     return ctx.cache["products"]
 
 
+def _resolve_bundle_config(cfg: dict[str, Any] | None, by_slug: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """Resolve a structured bundle config (fixed items, steps with upgrades, optional add-ons) against live products."""
+    if not cfg:
+        return None
+    fixed = []
+    for item in cfg.get("fixedItems") or []:
+        p = by_slug.get(item.get("slug", ""))
+        fixed.append(
+            {
+                "productId": p["id"] if p else 0,
+                "slug": item.get("slug", ""),
+                "name": item.get("label") or (p["name"] if p else item.get("slug", "")),
+                "qty": int(item.get("qty", 1)),
+                "image": p["image"] if p else "",
+                "available": p["available"] if p else True,
+            }
+        )
+    steps = []
+    for step in cfg.get("steps") or []:
+        options = []
+        for slug in step.get("includedSlugs") or []:
+            p = by_slug.get(slug)
+            if not p:
+                continue
+            options.append(
+                {
+                    "productId": p["id"],
+                    "slug": p["slug"],
+                    "name": p["name"],
+                    "image": p["image"],
+                    "spiceLevel": p["spiceLevel"],
+                    "dietary": p["dietary"],
+                    "available": p["available"],
+                    "surchargePence": 0,
+                }
+            )
+        for upg in step.get("upgradeOptions") or []:
+            p = by_slug.get(upg.get("slug", ""))
+            if not p:
+                continue
+            options.append(
+                {
+                    "productId": p["id"],
+                    "slug": p["slug"],
+                    "name": p["name"],
+                    "image": p["image"],
+                    "spiceLevel": p["spiceLevel"],
+                    "dietary": p["dietary"],
+                    "available": p["available"],
+                    "surchargePence": int(upg.get("surchargePence", 0)),
+                }
+            )
+        steps.append(
+            {
+                "id": step["id"],
+                "title": step["title"],
+                "subtitle": step.get("subtitle", ""),
+                "requiredQty": int(step.get("requiredQty", 1)),
+                "options": options,
+            }
+        )
+    addons = []
+    for addon in cfg.get("addons") or []:
+        opts = []
+        for slug in addon.get("eligibleSlugs") or []:
+            p = by_slug.get(slug)
+            if not p:
+                continue
+            opts.append(
+                {
+                    "productId": p["id"],
+                    "slug": p["slug"],
+                    "name": p["name"],
+                    "image": p["image"],
+                    "available": p["available"],
+                }
+            )
+        addons.append(
+            {
+                "id": addon["id"],
+                "title": addon["title"],
+                "pricePence": int(addon.get("pricePence", 0)),
+                "originalPricePence": int(addon.get("originalPricePence", 0)),
+                "requiredQty": int(addon.get("requiredQty", 1)),
+                "options": opts,
+            }
+        )
+    return {"fixedItems": fixed, "steps": steps, "addons": addons}
+
+
 async def get_bundles(ctx: Ctx, products: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     products = products if products is not None else await get_products(ctx)
+    all_listed = [product_dto(p) for p in await all_product_rows(ctx) if is_listed(p)]
+    by_slug = {p["slug"]: p for p in all_listed}
     rows = sorted([b for b in await all_bundle_rows(ctx) if b.active and ctx.range_live(b.range)], key=lambda b: b.sort_order)
     out = []
     for b in rows:
-        eligible = [p for p in products if p["range"] == b.range and p["available"] and p["category"] not in (DESSERT_CATEGORY, DRINK_CATEGORY)]
-        max_main = max([0] + [p["pricePence"] for p in eligible if p["category"] in MAIN_CATEGORIES])
-        max_side = max([0] + [p["pricePence"] for p in eligible if p["category"] not in MAIN_CATEGORIES])
-        max_value = max_main * b.mains_count + max_side * b.sides_count
+        resolved_cfg = _resolve_bundle_config(b.config, by_slug)
+        if b.original_price_pence > 0:
+            save_up_to = max(0, b.original_price_pence - b.price_pence)
+        else:
+            eligible = [p for p in products if p["range"] in (b.range, "both") and p["available"] and p["category"] not in (DESSERT_CATEGORY, DRINK_CATEGORY)]
+            max_main = max([0] + [p["pricePence"] for p in eligible if p["category"] in MAIN_CATEGORIES])
+            max_side = max([0] + [p["pricePence"] for p in eligible if p["category"] not in MAIN_CATEGORIES])
+            max_value = max_main * b.mains_count + max_side * b.sides_count
+            save_up_to = max(0, max_value - b.price_pence)
         out.append(
             {
                 "id": b.id,
                 "slug": b.slug,
                 "name": b.name,
+                "tagline": b.tagline or "",
                 "description": b.description,
                 "image": b.image,
                 "range": b.range,
@@ -88,8 +203,9 @@ async def get_bundles(ctx: Ctx, products: list[dict[str, Any]] | None = None) ->
                 "mainsCount": b.mains_count,
                 "sidesCount": b.sides_count,
                 "pricePence": b.price_pence,
-                # Largest possible saving versus buying the same items individually at today's prices.
-                "saveUpToPence": max(0, max_value - b.price_pence),
+                "originalPricePence": b.original_price_pence,
+                "saveUpToPence": save_up_to,
+                "config": resolved_cfg,
             }
         )
     return out
