@@ -28,12 +28,7 @@ def product_dto(p: Product) -> dict[str, Any]:
         "variants": p.variants,
         "dietary": p.dietary,
         "spiceLevel": p.spice_level,
-        "ingredients": p.ingredients,
-        "allergens": p.allergens,
-        "mayContain": p.may_contain,
-        "allergenNotes": p.allergen_notes or "",
-        "packSize": p.variants[0]["label"] if p.variants else "Pack · 500g",
-        "nutrition": p.nutrition,
+        "packSize": p.variants[0]["label"] if p.variants else "",
         "storage": p.storage,
         "preparation": p.preparation,
         "servings": p.servings,
@@ -98,6 +93,7 @@ def _resolve_bundle_config(cfg: dict[str, Any] | None, by_slug: dict[str, dict[s
                 "name": item.get("label") or (p["name"] if p else item.get("slug", "")),
                 "qty": int(item.get("qty", 1)),
                 "image": p["image"] if p else "",
+                "pricePence": p["pricePence"] if p else 0,
                 "available": p["available"] if p else True,
             }
         )
@@ -114,6 +110,7 @@ def _resolve_bundle_config(cfg: dict[str, Any] | None, by_slug: dict[str, dict[s
                     "slug": p["slug"],
                     "name": p["name"],
                     "image": p["image"],
+                    "pricePence": p["pricePence"],
                     "spiceLevel": p["spiceLevel"],
                     "dietary": p["dietary"],
                     "available": p["available"],
@@ -130,6 +127,7 @@ def _resolve_bundle_config(cfg: dict[str, Any] | None, by_slug: dict[str, dict[s
                     "slug": p["slug"],
                     "name": p["name"],
                     "image": p["image"],
+                    "pricePence": p["pricePence"],
                     "spiceLevel": p["spiceLevel"],
                     "dietary": p["dietary"],
                     "available": p["available"],
@@ -161,6 +159,8 @@ def _resolve_bundle_config(cfg: dict[str, Any] | None, by_slug: dict[str, dict[s
                     "available": p["available"],
                 }
             )
+        if not opts:
+            continue
         addons.append(
             {
                 "id": addon["id"],
@@ -218,7 +218,7 @@ def search_products(products: list[dict[str, Any]], query: str) -> list[dict[str
     scored = []
     for p in products:
         name = p["name"].lower()
-        hay = " ".join([name, p["category"], p["range"], p["shortDescription"], p["description"], " ".join(p["dietary"]), p["ingredients"]]).lower()
+        hay = " ".join([name, p["category"], p["range"], p["shortDescription"], p["description"], " ".join(p["dietary"])]).lower()
         if not all(t in hay for t in terms):
             continue
         score = sum(6 if name.startswith(t) else 4 if t in name else 2 if (t in p["category"] or t in p["range"]) else 1 for t in terms)

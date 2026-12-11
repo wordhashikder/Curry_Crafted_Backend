@@ -140,7 +140,9 @@ async def test_create_edit_and_storefront_reflects_it(client):
     live = (await public_products(client))[p["slug"]]
     assert live["pricePence"] == 849 and live["available"] is True and live["featured"] is True and live["bestseller"] is True
     assert live["gallery"][0] == CLOUD_URL and live["preparation"] == ["Microwave 3 minutes.", "Stir and heat 1 more minute."]
-    assert live["allergens"] == ["milk", "mustard"] and live["imageAlt"] == "Test curry in a bowl"
+    assert live["imageAlt"] == "Test curry in a bowl"
+    for removed_food in ("allergens", "mayContain", "allergenNotes", "ingredients", "nutrition"):
+        assert removed_food not in live
     assert live["related"] == [p["related"][0]["id"]]
     for removed in ("origin", "shelfLife", "flavour", "servingSuggestions", "pairing", "chefTips"):
         assert removed not in live and removed not in p

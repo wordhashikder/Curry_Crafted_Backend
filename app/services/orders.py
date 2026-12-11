@@ -51,7 +51,10 @@ async def create_order(ctx: Ctx, body: Json, customer: Customer | None) -> dict[
     city = text(addr.get("city"), 80)
     idempotency_key = text(body.get("idempotencyKey"), 80)
     # Click & Collect: collected from the kitchen, so no delivery address or postcode is needed or stored.
-    collecting = body.get("fulfilment") == "collection"
+    raw_fulfilment = body.get("fulfilment")
+    if raw_fulfilment not in (None, "delivery", "collection"):
+        raise ApiError("Choose either delivery or Click & Collect.", 422)
+    collecting = raw_fulfilment == "collection"
     if collecting and not config["collection"]["enabled"]:
         raise ApiError("Click & Collect isn't available right now. Please choose delivery instead.", 409)
 
@@ -425,14 +428,42 @@ async def reorder_check(ctx: Ctx, order: Order, saved_postcode: str | None) -> d
             elif not all_there:
                 reason = "A dish in this bundle is no longer available"
             else:
-                now_pence = b["pricePence"]
-                line = {
-                    "key": f"b:{b['id']}:{stamp}{item.id}",
-                    "type": "bundle",
-                    "bundleId": b["id"],
-                    "selections": [{"productId": c["productId"], "qty": c["qty"]} for c in contents],
-                    "qty": min(item.quantity, 6),
-                }
+                cfg = b.get("config")
+                if cfg:
+                    selectable = [c for c in contents if not c.get("included") and not c.get("addon")]
+                    addon_entries = [c for c in contents if c.get("addon")]
+                    addon_by_title = {a["title"]: a for a in cfg.get("addons") or []}
+                    rebuilt_addons: list[dict[str, Any]] = []
+                    addon_extra = 0
+                    grouped_addons: dict[str, list[dict[str, int]]] = {}
+                    for ae in addon_entries:
+                        adef = addon_by_title.get(ae["addon"])
+                        if adef:
+                            grouped_addons.setdefault(adef["id"], []).append({"productId": ae["productId"], "qty": ae["qty"]})
+                    for aid, aitems in grouped_addons.items():
+                        adef = next((a for a in cfg.get("addons") or [] if a["id"] == aid), None)
+                        if adef:
+                            addon_extra += int(adef["pricePence"])
+                            rebuilt_addons.append({"addonId": aid, "items": aitems})
+                    upgrade_extra = sum(int(c.get("surchargePence", 0)) * int(c["qty"]) for c in selectable)
+                    now_pence = b["pricePence"] + upgrade_extra + addon_extra
+                    line = {
+                        "key": f"b:{b['id']}:{stamp}{item.id}",
+                        "type": "bundle",
+                        "bundleId": b["id"],
+                        "selections": [{"productId": c["productId"], "qty": c["qty"]} for c in selectable],
+                        **({"addons": rebuilt_addons} if rebuilt_addons else {}),
+                        "qty": min(item.quantity, 6),
+                    }
+                else:
+                    now_pence = b["pricePence"]
+                    line = {
+                        "key": f"b:{b['id']}:{stamp}{item.id}",
+                        "type": "bundle",
+                        "bundleId": b["id"],
+                        "selections": [{"productId": c["productId"], "qty": c["qty"]} for c in contents],
+                        "qty": min(item.quantity, 6),
+                    }
         status = "available" if line else "unavailable"
         if line and item.range == "chilled":
             if not postcode:
