@@ -3925,7 +3925,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Pack · 500g",
+          "label": "",
           "pricePence": 175
         }
       ],
@@ -4069,7 +4069,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Pack · 500g",
+          "label": "",
           "pricePence": 295
         }
       ],
