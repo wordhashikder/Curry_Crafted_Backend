@@ -3889,7 +3889,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Bottle · 275ml",
+          "label": "",
           "pricePence": 180
         }
       ],
@@ -3903,7 +3903,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3913,7 +3913,7 @@
     },
     {
       "slug": "apple-and-passion-fruit",
-      "name": "Apple and passion fruit",
+      "name": "Apple and Passion Fruit",
       "range": "both",
       "category": "drinks",
       "shortDescription": "A still J2O fruit blend with passion fruit.",
@@ -3939,7 +3939,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3961,7 +3961,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Bottle · 275ml",
+          "label": "",
           "pricePence": 180
         }
       ],
@@ -3975,7 +3975,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3997,7 +3997,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Bottle · 275ml",
+          "label": "",
           "pricePence": 200
         }
       ],
@@ -4011,7 +4011,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -4033,7 +4033,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Can · 330ml",
+          "label": "",
           "pricePence": 69
         }
       ],
@@ -4047,7 +4047,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -4057,7 +4057,7 @@
     },
     {
       "slug": "mango-lassi",
-      "name": "Mango lassi",
+      "name": "Mango Lassi",
       "range": "both",
       "category": "drinks",
       "shortDescription": "Creamy yoghurt and ripe mango, with a hint of cardamom.",
@@ -4085,7 +4085,7 @@
       "nutrition": null,
       "storage": "Keep refrigerated at 5°C or below and drink by the use-by date on the bottle. Shake well before serving. Once opened, drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -4107,7 +4107,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Can · 330ml",
+          "label": "",
           "pricePence": 79
         }
       ],
@@ -4121,7 +4121,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -4143,7 +4143,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Bottle · 500ml",
+          "label": "",
           "pricePence": 110
         }
       ],
@@ -4157,7 +4157,7 @@
       "nutrition": null,
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
-      "servings": "Serves 1",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
