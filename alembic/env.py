@@ -3,7 +3,7 @@
 import asyncio
 from logging.config import fileConfig
 
-from sqlalchemy import pool
+from sqlalchemy import pool, text
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
@@ -24,9 +24,16 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+# Arbitrary constant. Two containers starting together (a rolling redeploy) take turns: the second waits here,
+# then sees the first one's work already recorded and has nothing left to apply.
+MIGRATION_LOCK_ID = 7_261_212_001
+
+
 def do_run_migrations(connection: Connection) -> None:
     context.configure(connection=connection, target_metadata=target_metadata, compare_type=True)
     with context.begin_transaction():
+        if connection.dialect.name == "postgresql":
+            connection.execute(text("SELECT pg_advisory_xact_lock(:id)"), {"id": MIGRATION_LOCK_ID})
         context.run_migrations()
 
 

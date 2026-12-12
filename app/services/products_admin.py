@@ -77,6 +77,9 @@ ALLERGEN_SYNONYMS = {
 DIETARY_LABELS = {"vegetarian": "Vegetarian", "vegan": "Vegan", "gluten-free": "Gluten-free"}
 
 DEFAULT_PORTION = "Pack · 500g"
+# The 500g pack size applies to the individual curries only. Starters, rice, naan, sides, desserts and drinks
+# have their own weights (or none), so an empty portion is stored as empty for them, never as 500g.
+CURRY_CATEGORIES = ("chicken", "lamb", "vegetarian")
 MAX_GALLERY = 12
 IMAGE_RE = re.compile(r"^(https://res\.cloudinary\.com/[A-Za-z0-9_-]+/(image|video)/upload/[^\s\"'<>]+|/images/[A-Za-z0-9/_.-]+)$")
 SKU_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]{1,39}$")
@@ -363,7 +366,7 @@ async def parse_product(session: AsyncSession, body: dict[str, Any], existing: P
         price = 0
     price_pence = round(price * 100)
 
-    portion = _text(body, "portion", 80, fields, "Portion information") or DEFAULT_PORTION
+    portion = _text(body, "portion", 80, fields, "Portion information") or (DEFAULT_PORTION if category in CURRY_CATEGORIES else "")
     spice = whole(body.get("spiceLevel"))
     if spice is None or not 0 <= spice < len(SPICE_LABELS):
         fields["spiceLevel"] = "Choose a spice level."

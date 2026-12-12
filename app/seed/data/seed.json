@@ -168,20 +168,12 @@
       "note": "Northern Ireland: an extended courier service applies."
     }
   ],
-  "promoCodes": [
-    {
-      "code": "WELCOME10",
-      "kind": "percent",
-      "value": 10,
-      "minSpendPence": 2500,
-      "description": "10% off your order"
-    }
-  ],
+  "promoCodes": [],
   "bundles": [
     {
       "slug": "solo-supper",
       "name": "The Solo Artisan Box",
-      "description": "Pick any 1 chicken curry, 1 rice, 1 naan and 1 artisan dessert — or upgrade to British Lamb for +£1.99",
+      "description": "Pick any 1 curry, 1 rice, 1 naan and 1 artisan dessert — or upgrade to British Lamb for +£1.99",
       "image": "/images/bundle-solo-supper.jpg",
       "range": "chilled",
       "serves": "Serves 1",
@@ -196,7 +188,7 @@
         "steps": [
           {
             "id": "curries",
-            "title": "Pick Your Chicken Curry",
+            "title": "Choose Your Curry",
             "subtitle": "Choose 1 curry — or upgrade to British Lamb for +£1.99",
             "requiredQty": 1,
             "includedSlugs": [
@@ -317,7 +309,7 @@
         "steps": [
           {
             "id": "curries",
-            "title": "Pick Your Chicken Curries",
+            "title": "Choose Your Curries",
             "subtitle": "Choose 2 curries — or upgrade any to British Lamb for +£1.99 each",
             "requiredQty": 2,
             "includedSlugs": [
@@ -436,7 +428,7 @@
         "steps": [
           {
             "id": "curries",
-            "title": "Pick Your Chicken Curries",
+            "title": "Choose Your Curries",
             "subtitle": "Choose 4 curries — or upgrade any to British Lamb for +£1.99 each",
             "requiredQty": 4,
             "includedSlugs": [
@@ -608,7 +600,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -660,7 +652,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -711,7 +703,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": false,
       "inStock": true,
       "maxPerOrder": 12,
@@ -762,7 +754,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -816,7 +808,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": false,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1092,7 +1084,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1144,7 +1136,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1197,7 +1189,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1249,7 +1241,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1300,7 +1292,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": false,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1354,7 +1346,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1407,7 +1399,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": false,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1462,7 +1454,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1657,7 +1649,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2074,7 +2066,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2125,7 +2117,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2176,7 +2168,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2226,7 +2218,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2276,7 +2268,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2327,7 +2319,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2378,7 +2370,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2430,7 +2422,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2481,7 +2473,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2533,7 +2525,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2584,7 +2576,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2636,7 +2628,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2688,7 +2680,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2739,7 +2731,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2791,7 +2783,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2845,7 +2837,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2895,7 +2887,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2946,7 +2938,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -2996,7 +2988,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3047,7 +3039,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3097,7 +3089,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3148,7 +3140,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3199,7 +3191,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3253,7 +3245,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3305,7 +3297,7 @@
         "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
         "Check the food is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3356,7 +3348,7 @@
         "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
         "Check the food is piping hot throughout before serving. Do not reheat more than once."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,

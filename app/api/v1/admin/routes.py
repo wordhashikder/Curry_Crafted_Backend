@@ -1,4 +1,4 @@
-"""Admin dashboard API: staff sign-in, Frozen range switch, dashboard figures and media uploads."""
+"""Admin dashboard API: staff sign-in, Frozen range switch, Delivery Management settings, dashboard figures and media uploads."""
 
 from typing import Any
 
@@ -10,7 +10,7 @@ from app.core.context import Ctx
 from app.core.http import ApiError, CookieOp, respond
 from app.core.permissions import MANAGE_MEDIA, MANAGE_SETTINGS, VIEW_DASHBOARD
 from app.models import MediaAsset, Staff
-from app.services import audit, media, staff_auth
+from app.services import audit, delivery_settings, media, staff_auth
 from app.services.dashboard import dashboard
 from app.services.settings import FROZEN_RANGE_KEY, read_frozen_state, write_setting
 from app.utils.dates import iso
@@ -120,3 +120,19 @@ async def upload_media(
     audit.record(ctx, staff.id, "media.upload", asset.public_id, {"bytes": asset.bytes})
     await ctx.session.commit()
     return respond(request, {"media": media_dto(asset)}, 201)
+
+
+@router.get("/settings/delivery")
+async def get_delivery(request: Request, ctx: Ctx = Depends(get_ctx), _staff: Staff = Depends(require_staff(VIEW_DASHBOARD))):
+    row = await delivery_settings.load_row(ctx)
+    return respond(request, {"settings": delivery_settings.read(row.value, row)})
+
+
+@router.put("/settings/delivery")
+async def set_delivery(request: Request, ctx: Ctx = Depends(get_ctx), staff: Staff = Depends(require_staff(MANAGE_SETTINGS)), body: dict[str, Any] = Depends(json_body)):
+    before, after = await delivery_settings.save(ctx, staff.name, body)
+    changed = {k: {"from": before[k], "to": after[k]} for k in ("delivery", "chilledSchedule") if before[k] != after[k]}
+    audit.record(ctx, staff.id, "settings.delivery", "store_config", changed or {"unchanged": True})
+    await ctx.session.commit()
+    row = await delivery_settings.load_row(ctx)
+    return respond(request, {"settings": delivery_settings.read(row.value, row)})

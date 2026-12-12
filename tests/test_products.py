@@ -323,3 +323,25 @@ async def _unlock() -> None:
         await s.execute(update(Staff).values(locked_until=None, failed_logins=0))
         await s.commit()
     await dispose_engine()
+
+
+async def test_pack_size_default_applies_to_curries_only_never_to_drinks(client):
+    """Leaving the portion empty gives a curry the standard 500g pack, but never gives a drink (or anything else) one."""
+    b = await admin(client)
+    created: list[int] = []
+    try:
+        for category, expected in (("chicken", "Pack · 500g"), ("lamb", "Pack · 500g"), ("vegetarian", "Pack · 500g"), ("drinks", ""), ("desserts", ""), ("sides", "")):
+            r = await b.call("POST", "/api/admin/products", form(category=category, portion="", dietary="Not applicable" if category == "drinks" else "Gluten-free"))
+            assert r.status_code == 201, (category, r.json())
+            p = r.json()["product"]
+            created.append(p["id"])
+            assert p["portion"] == expected, category
+            live = (await public_products(client))[p["slug"]]
+            assert (live["variants"][0]["label"] or "") == expected, category
+        # Saving an existing drink with an empty portion keeps it empty (this is what used to bring "Pack · 500g" back).
+        drink_id = created[3]
+        r = await b.call("PUT", f"/api/admin/products/{drink_id}", form(category="drinks", portion="", name="Edited Test Drink"))
+        assert r.status_code == 200 and r.json()["product"]["portion"] == ""
+    finally:
+        for pid in created:
+            await b.call("DELETE", f"/api/admin/products/{pid}")
