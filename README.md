@@ -99,6 +99,14 @@ Tests create and drop their own `currycraft_test` database. `tests/contract/` re
 
 ## Docker / Coolify
 
-`Dockerfile` + `docker-entrypoint.sh`: on every start it runs `alembic upgrade head`, the idempotent seed
-(`RUN_SEED=true`), then uvicorn on port 8000 with `--proxy-headers`. Health check: `/api/v1/health`.
+`Dockerfile` + `docker-entrypoint.sh`: on every start it waits for the database, runs `alembic upgrade head`, the
+idempotent seed (`RUN_SEED=true`), then uvicorn on port 8000 with `--proxy-headers`. Health check: `/api/v1/health`.
+
+**Redeploys update the database automatically.** Each migration in `alembic/versions` runs once and is recorded in the
+`alembic_version` table. A redeploy applies only the migrations that have not run yet; when there are none the
+database is left exactly as it is. Two containers starting together take turns (a PostgreSQL advisory lock), and a
+failed migration is rolled back and stops the start, so the previous data stays intact. The image build fails if two
+migrations branch from the same parent. To change existing rows (the seed only adds missing ones), add a new
+migration that updates only the rows that still differ, as `20261212_0008` does. Settings: `RUN_MIGRATIONS` (default
+true), `DB_WAIT_SECONDS` (default 60).
 See `COOLIFY-SETUP.md` in the delivery folder for the step-by-step setup.
