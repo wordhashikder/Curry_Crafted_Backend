@@ -3,14 +3,14 @@
 from datetime import timedelta
 from typing import Any
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete
 
 from app.core.context import Ctx
 from app.core.http import ApiError, CookieOp, invalid_fields
 from app.core.security import hash_password, needs_rehash, new_token, token_id, verify_password
 from app.models import Staff, StaffSession
 from app.services import audit
-from app.utils.coerce import EMAIL_RE, Json, text
+from app.utils.coerce import Json
 from app.utils.dates import iso
 
 ADMIN_SESSION_COOKIE = "cc_admin_session"
@@ -18,7 +18,6 @@ SESSION_HOURS = 8
 MAX_FAILED = 5
 LOCK_MINUTES = 15
 MIN_STAFF_PASSWORD = 12
-LOGIN_ERROR = "That email and password don't match a staff account."
 
 
 def staff_dto(s: Staff) -> dict[str, Any]:
@@ -39,29 +38,8 @@ async def current_staff(ctx: Ctx) -> Staff | None:
     return staff
 
 
-async def login(ctx: Ctx, body: Json) -> tuple[Staff, CookieOp]:
-    email = text(body.get("email"), 200).lower()
-    password = body.get("password") if isinstance(body.get("password"), str) else ""
-    fields: dict[str, str] = {}
-    if not EMAIL_RE.match(email):
-        fields["email"] = "Enter your work email address."
-    if not password:
-        fields["password"] = "Enter your password."
-    if fields:
-        raise invalid_fields(fields)
-
-    staff = await ctx.session.scalar(select(Staff).where(func.lower(Staff.email) == email).with_for_update())
-    if staff and staff.locked_until and staff.locked_until > ctx.now:
-        raise ApiError("Too many failed attempts. Try again in a few minutes.", 429)
-    if not verify_password(password, staff.password_hash if staff else None) or not staff:
-        if staff:
-            staff.failed_logins += 1
-            if staff.failed_logins >= MAX_FAILED:
-                staff.failed_logins = 0
-                staff.locked_until = ctx.now + timedelta(minutes=LOCK_MINUTES)
-                audit.record(ctx, staff.id, "staff.locked")
-            await ctx.session.commit()
-        raise ApiError(LOGIN_ERROR, 401)
+async def open_session(ctx: Ctx, staff: Staff, password: str) -> CookieOp:
+    """After the password has been verified: reset the lockout counters, rehash if needed and start the session."""
     if not staff.active:
         raise ApiError("This account is deactivated. Contact a Super Admin.", 403)
 
@@ -74,7 +52,7 @@ async def login(ctx: Ctx, body: Json) -> tuple[Staff, CookieOp]:
     ctx.session.add(StaffSession(token_hash=token_id(token), staff_id=staff.id, expires_at=ctx.now + timedelta(hours=SESSION_HOURS)))
     await ctx.session.execute(delete(StaffSession).where(StaffSession.staff_id == staff.id, StaffSession.expires_at < ctx.now))
     audit.record(ctx, staff.id, "staff.login")
-    return staff, CookieOp(ADMIN_SESSION_COOKIE, token, SESSION_HOURS * 3600)
+    return CookieOp(ADMIN_SESSION_COOKIE, token, SESSION_HOURS * 3600)
 
 
 async def logout(ctx: Ctx) -> None:

@@ -22,7 +22,32 @@ from app.core.logging import request_id_var, setup_logging
 from app.core.ratelimit import client_key, hit
 
 log = logging.getLogger("app")
-SENSITIVE = re.compile(r"(login|register|password|forgot|reset|promo|payment|referral|pay)", re.I)
+SENSITIVE = re.compile(r"(login|register|password|forgot|reset|token|refresh|promo|payment|referral|pay)", re.I)
+
+
+API_DESCRIPTION = """Backend for the Curry Crafted website and staff dashboard.
+
+**Authentication.** There is one sign-in for every role: `POST /api/v1/auth/login` with email and password. The
+system detects whether the account is a customer or a member of staff (and which staff role). A session is an opaque
+token: browsers receive it in an HttpOnly cookie; API tools and mobile apps can ask for it in the response
+(`"client": "api"`, or `POST /api/v1/auth/token`) and send it as `Authorization: Bearer <token>`. Use **Authorize** to try
+protected endpoints here.
+
+**Authorization.** Customer endpoints need a customer session. Admin endpoints need a staff session whose role has
+the required capability (`GET /api/v1/auth/me` lists the capabilities of the signed-in account).
+
+Errors are `{"error": "message"}` with an optional machine-readable `code` and, for validation, a `fields` object.
+"""
+
+OPENAPI_TAGS = [
+    {"name": "Authentication", "description": "Sign in, sign out, sessions, password change and recovery. One login for every role."},
+    {"name": "Storefront (public)", "description": "Catalogue, delivery postcodes, content and forms. No sign-in needed."},
+    {"name": "Customer account", "description": "Signed-in customer: profile, addresses, orders, rewards, plans, reviews."},
+    {"name": "Checkout", "description": "Basket pricing, promo codes and placing orders."},
+    {"name": "Admin", "description": "Staff dashboard: figures, settings, media. Requires a staff session."},
+    {"name": "Admin products", "description": "Product management. Requires a staff role with product access."},
+    {"name": "Admin reviews", "description": "Review moderation. Super Admin only."},
+]
 
 
 @asynccontextmanager
@@ -37,10 +62,12 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="Curry Crafted API",
         version="1.0.0",
+        description=API_DESCRIPTION,
+        openapi_tags=OPENAPI_TAGS,
         lifespan=lifespan,
-        docs_url=None if settings.is_production else "/api/docs",
+        docs_url="/api/docs" if settings.docs_on else None,
         redoc_url=None,
-        openapi_url=None if settings.is_production else "/api/openapi.json",
+        openapi_url="/api/openapi.json" if settings.docs_on else None,
     )
 
     @app.middleware("http")

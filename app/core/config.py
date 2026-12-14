@@ -36,6 +36,21 @@ class Settings(BaseSettings):
 
     log_level: str = "INFO"
 
+    # Public addresses of the two websites. Password-reset emails link to these, and ONLY to these (never to a
+    # host taken from the request, which an attacker could forge). Required in production for reset emails.
+    public_site_url: str | None = None
+    dashboard_url: str | None = None
+
+    # Outgoing email (password resets). Any SMTP mailbox works, e.g. the business mailbox's SMTP settings.
+    smtp_host: str | None = None
+    smtp_port: int = 587  # 587 = STARTTLS, 465 = implicit TLS
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_from: str | None = None  # e.g. "Curry Crafted <hello@currycrafted.co.uk>"
+
+    # Interactive API documentation (/api/docs). Default: on outside production, off in production.
+    api_docs_enabled: bool | None = None
+
     @field_validator("allowed_origins", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:
@@ -52,9 +67,18 @@ class Settings(BaseSettings):
                 return "postgresql+asyncpg://" + value[len(prefix) :]
         return value
 
+    @field_validator("public_site_url", "dashboard_url")
+    @classmethod
+    def _trim_url(cls, value: str | None) -> str | None:
+        return value.strip().rstrip("/") if value and value.strip() else None
+
     @property
     def is_production(self) -> bool:
         return self.app_env.lower() == "production"
+
+    @property
+    def docs_on(self) -> bool:
+        return self.api_docs_enabled if self.api_docs_enabled is not None else not self.is_production
 
 
 @lru_cache

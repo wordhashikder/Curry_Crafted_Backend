@@ -1,4 +1,4 @@
-"""Customer sign-in, registration and sign-out."""
+"""Customer registration. Sign-in, sign-out and the rest of authentication live in identity.py (one login for every role)."""
 
 from typing import Any
 
@@ -8,10 +8,10 @@ from sqlalchemy.exc import IntegrityError
 
 from app.api.deps import get_ctx, json_body
 from app.core.context import Ctx
-from app.core.http import ApiError, CookieOp, invalid_fields, respond
-from app.core.security import hash_password, needs_rehash, verify_password
+from app.core.http import invalid_fields, respond
+from app.core.security import hash_password
 from app.models import Customer, Referral
-from app.services.customers import SESSION_COOKIE, current_customer, customer_dto, end_session, generate_referral_code, start_session
+from app.services.customers import customer_dto, generate_referral_code, start_session
 from app.utils.coerce import EMAIL_RE, PHONE_RE, text
 
 router = APIRouter(prefix="/auth")
@@ -21,42 +21,7 @@ def _str(value: Any) -> str:
     return value if isinstance(value, str) else ""
 
 
-@router.get("/me")
-async def me(request: Request, ctx: Ctx = Depends(get_ctx)):
-    customer = await current_customer(ctx)
-    return respond(request, {"user": customer_dto(customer) if customer else None})
-
-
-@router.post("/logout")
-async def logout(request: Request, ctx: Ctx = Depends(get_ctx), _body: dict[str, Any] = Depends(json_body)):
-    await end_session(ctx)
-    await ctx.session.commit()
-    return respond(request, {"user": None}, cookies=[CookieOp(SESSION_COOKIE, "", 0)])
-
-
-@router.post("/login")
-async def login(request: Request, ctx: Ctx = Depends(get_ctx), body: dict[str, Any] = Depends(json_body)):
-    email = text(body.get("email"), 200).lower()
-    password = _str(body.get("password"))
-    fields: dict[str, str] = {}
-    if not EMAIL_RE.match(email):
-        fields["email"] = "Enter your email address."
-    if not password:
-        fields["password"] = "Enter your password."
-    if fields:
-        raise invalid_fields(fields)
-    customer = await ctx.session.scalar(select(Customer).where(Customer.email == email))
-    # One generic message, so the response never reveals whether an email is registered.
-    if not verify_password(password, customer.password_hash if customer else None) or not customer:
-        raise ApiError("That email and password don't match our records.", 401)
-    if needs_rehash(customer.password_hash):
-        customer.password_hash = hash_password(password)
-    cookie = await start_session(ctx, customer.id)
-    await ctx.session.commit()
-    return respond(request, {"user": customer_dto(customer)}, cookies=[cookie])
-
-
-@router.post("/register")
+@router.post("/register", summary="Create a customer account")
 async def register(request: Request, ctx: Ctx = Depends(get_ctx), body: dict[str, Any] = Depends(json_body)):
     name = text(body.get("name"), 120)
     email = text(body.get("email"), 200).lower()

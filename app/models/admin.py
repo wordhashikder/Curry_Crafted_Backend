@@ -47,6 +47,21 @@ class StaffSession(Base):
     created_at: Mapped[datetime] = created_at_column()
 
 
+class PasswordReset(Base):
+    """A one-time, expiring password-reset link for a customer or a staff account. Only the SHA-256 of the token is
+    stored, so a database leak doesn't reveal usable links."""
+
+    __tablename__ = "password_resets"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    kind: Mapped[str] = mapped_column(String(10))  # customer | staff
+    principal_id: Mapped[int] = mapped_column(Integer, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = created_at_column()
+
+
 class MediaAsset(Base):
     __tablename__ = "media_assets"
 

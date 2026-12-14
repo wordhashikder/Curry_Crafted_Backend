@@ -31,7 +31,7 @@ uv run uvicorn app.main:app --reload --port 8000
 ```
 
 - Health: http://localhost:8000/api/v1/health
-- Interactive API docs (development only): http://localhost:8000/api/docs
+- Interactive API docs (Swagger, with an **Authorize** button): http://localhost:8000/api/docs. Off in production unless `API_DOCS_ENABLED=true`.
 
 Then start the two Next.js apps with `API_INTERNAL_URL=http://localhost:8000` and the same `INTERNAL_API_KEY`
 (see their READMEs).
@@ -60,10 +60,27 @@ identical to the old built-in Node.js backend.
 | Area | Endpoints (under `/api/v1`) |
 | --- | --- |
 | Public | `GET health`, `session`, `config`, `settings`, `catalog/products`, `catalog/bundles`, `delivery/restrictions`, `search`, `schedule` · `POST/DELETE postcode` · `POST cart/quote`, `forms/{kind}` |
-| Customer sign-in | `POST auth/register`, `auth/login`, `auth/logout` · `GET auth/me` |
+| Authentication (every role) | `POST auth/login` (one login: the role is detected from the credentials), `auth/token` (OAuth2 form, Bearer token), `auth/refresh`, `auth/logout`, `auth/logout-all`, `auth/change-password`, `auth/forgot-password`, `auth/reset-password` · `GET auth/me`, `auth/sessions` · `DELETE auth/sessions/{id}` |
+| Customer registration | `POST auth/register` |
 | Checkout and orders | `POST checkout`, `checkout/pay` · `GET orders/{reference}` · `POST orders/{reference}/reorder` |
 | Account | `GET/POST account/addresses` · `POST account/details`, `password`, `preferences` · `GET account/orders`, `rewards` · `GET account/plans`, `POST account/plans/{id}` · `GET account/reviews`, `POST account/reviews/{reference}` · `GET account/notifications`, `POST account/notifications/read` · `GET/POST account/order-updates` · `GET account/group-orders` |
-| Admin | `POST admin/auth/login`, `logout`, `password` · `GET admin/auth/me` · `GET/PUT admin/settings/frozen-range` · `GET admin/dashboard` · `GET/POST admin/media` |
+| Admin | `GET/PUT admin/settings/frozen-range` · `GET admin/dashboard` · `GET/POST admin/media` |
+
+## Authentication
+
+One endpoint signs everyone in: `POST /auth/login {email, password}`. The API looks the email up among customers and
+staff, checks the password, and signs the matching account in, so the caller never says which role it is. The response
+has `principal` (`kind`, `role`, `capabilities`, `portal`) plus the older `user` (customers) / `staff` keys.
+
+- `audience` (`storefront` | `dashboard`, optional): which website is asking. An account that belongs to the other
+  website is refused with `403 {code: "wrong_portal", portal}` and no session is created. It also breaks a tie if the
+  same email and password exist as both a customer and a staff account.
+- Sessions are opaque tokens kept hashed on the server. Browsers get an httpOnly cookie. API tools and mobile apps send
+  `Authorization: Bearer <token>`; get the token from `POST /auth/token` (OAuth2 password form, used by Swagger's
+  Authorize button) or from `/auth/login` with `"client": "api"`. `POST /auth/refresh` rotates it.
+- `/auth/forgot-password` always answers the same; `/auth/reset-password` takes the emailed single-use token (60 minutes),
+  signs out every session and, for staff, clears a lockout. Needs the SMTP settings and `PUBLIC_SITE_URL` / `DASHBOARD_URL`.
+- The old `/admin/auth/*` routes remain as hidden aliases for the dashboard build already deployed.
 
 ## Security
 

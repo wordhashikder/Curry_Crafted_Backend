@@ -1,6 +1,6 @@
 """All tables, imported here so Alembic and the app see the complete metadata."""
 
-from app.models.admin import AuditLog, MediaAsset, SiteSetting, Staff, StaffSession
+from app.models.admin import AuditLog, MediaAsset, PasswordReset, SiteSetting, Staff, StaffSession
 from app.models.base import Base
 from app.models.catalog import Bundle, ChilledPostcode, DeletedProduct, FrozenRestriction, Product, PromoCode
 from app.models.content import ContactMessage, NewsletterSubscriber
@@ -29,6 +29,7 @@ __all__ = [
     "Order",
     "OrderItem",
     "OrderReview",
+    "PasswordReset",
     "Product",
     "PromoCode",
     "Referral",

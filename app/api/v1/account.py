@@ -8,11 +8,10 @@ from sqlalchemy import select
 from app.api.deps import get_ctx, json_body, require_customer
 from app.core.context import Ctx
 from app.core.http import ApiError, invalid_fields, respond
-from app.core.security import hash_password, verify_password
 from app.models import Address, Customer
-from app.services import account_features, notifications
+from app.services import account_features, identity, notifications
 from app.services.catalog import check_postcode, parse_postcode
-from app.services.customers import customer_dto, revoke_other_sessions
+from app.services.customers import customer_dto
 from app.services.orders import orders_for_customer, reward_summary
 from app.utils.coerce import EMAIL_RE, PHONE_RE, text, whole
 
@@ -133,17 +132,7 @@ async def details(request: Request, ctx: Ctx = Depends(get_ctx), customer: Custo
 
 @router.post("/password")
 async def password(request: Request, ctx: Ctx = Depends(get_ctx), customer: Customer = Depends(require_customer), body: dict[str, Any] = Depends(json_body)):
-    current = body.get("currentPassword") if isinstance(body.get("currentPassword"), str) else ""
-    new = body.get("newPassword") if isinstance(body.get("newPassword"), str) else ""
-    fields: dict[str, str] = {}
-    if not verify_password(current, customer.password_hash):
-        fields["currentPassword"] = "Your current password isn't correct."
-    if len(new) < 8 or len(new) > 200:
-        fields["newPassword"] = "Use at least 8 characters."
-    if fields:
-        raise invalid_fields(fields)
-    customer.password_hash = hash_password(new)
-    await revoke_other_sessions(ctx, customer.id)
+    await identity.change_customer_password(ctx, customer, body)
     await ctx.session.commit()
     return respond(request, {"updated": True})
 

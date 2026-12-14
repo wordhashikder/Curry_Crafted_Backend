@@ -10,7 +10,7 @@ from app.core.context import Ctx
 from app.core.http import ApiError, CookieOp, respond
 from app.core.permissions import MANAGE_MEDIA, MANAGE_SETTINGS, VIEW_DASHBOARD
 from app.models import MediaAsset, Staff
-from app.services import audit, delivery_settings, media, staff_auth
+from app.services import audit, delivery_settings, identity, media, staff_auth
 from app.services.dashboard import dashboard
 from app.services.settings import FROZEN_RANGE_KEY, read_frozen_state, write_setting
 from app.utils.dates import iso
@@ -18,26 +18,27 @@ from app.utils.dates import iso
 router = APIRouter(prefix="/admin")
 
 
-@router.post("/auth/login")
+# The three auth routes below are kept for the dashboard build that is already deployed. New code uses /auth/*.
+@router.post("/auth/login", include_in_schema=False)
 async def login(request: Request, ctx: Ctx = Depends(get_ctx), body: dict[str, Any] = Depends(json_body)):
-    staff, cookie = await staff_auth.login(ctx, body)
+    result = await identity.login(ctx, {**body, "audience": "dashboard"})
     await ctx.session.commit()
-    return respond(request, {"staff": staff_auth.staff_dto(staff)}, cookies=[cookie])
+    return respond(request, {"staff": staff_auth.staff_dto(result.principal.staff)}, cookies=[result.cookie])  # type: ignore[arg-type]
 
 
-@router.post("/auth/logout")
+@router.post("/auth/logout", include_in_schema=False)
 async def logout(request: Request, ctx: Ctx = Depends(get_ctx), _body: dict[str, Any] = Depends(json_body)):
     await staff_auth.logout(ctx)
     await ctx.session.commit()
     return respond(request, {"staff": None}, cookies=[CookieOp(staff_auth.ADMIN_SESSION_COOKIE, "", 0)])
 
 
-@router.get("/auth/me")
+@router.get("/auth/me", include_in_schema=False)
 async def me(request: Request, staff: Staff = Depends(require_staff(VIEW_DASHBOARD, allow_password_change=True))):
     return respond(request, {"staff": staff_auth.staff_dto(staff)})
 
 
-@router.post("/auth/password")
+@router.post("/auth/password", include_in_schema=False)
 async def change_password(
     request: Request,
     ctx: Ctx = Depends(get_ctx),

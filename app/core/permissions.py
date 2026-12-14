@@ -24,5 +24,10 @@ CAPABILITIES: dict[str, set[str]] = {
 }
 
 
+def capabilities_for(role: str) -> list[str]:
+    """Everything a staff role may do, sorted: lets the dashboard show only what the role can use."""
+    return sorted(c for c, roles in CAPABILITIES.items() if role in roles)
+
+
 def allowed(role: str, capability: str) -> bool:
     return role in CAPABILITIES.get(capability, set())
