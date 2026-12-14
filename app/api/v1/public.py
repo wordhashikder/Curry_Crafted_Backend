@@ -9,6 +9,7 @@ from app.api.deps import get_ctx, json_body
 from app.core.context import Ctx
 from app.core.http import ApiError, respond
 from app.services import forms
+from app.services import reviews as reviews_service
 from app.services.catalog import check_postcode, frozen_restrictions, get_bundles, get_products, search_products
 from app.services.customers import POSTCODE_COOKIE, current_customer, customer_dto, postcode_cookie
 from app.services.pricing import build_quote
@@ -40,6 +41,12 @@ async def config(request: Request, ctx: Ctx = Depends(get_ctx)):
 @router.get("/settings")
 async def settings(request: Request, ctx: Ctx = Depends(get_ctx)):
     return respond(request, {"settings": ctx.settings.dto()})
+
+
+@router.get("/reviews")
+async def reviews(request: Request, ctx: Ctx = Depends(get_ctx)):
+    """Approved customer reviews for the website. Empty while the homepage reviews switch is off."""
+    return respond(request, await reviews_service.public_feed(ctx))
 
 
 @router.get("/catalog/products")

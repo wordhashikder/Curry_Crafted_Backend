@@ -28,7 +28,8 @@ class MealPlan(Base):
 
 
 class OrderReview(Base):
-    """One review per order. Kept private until an admin moderation screen exists (decision D3)."""
+    """One review per order, written by the customer. It stays private until staff approve it in the admin Reviews screen,
+    and approved reviews only reach the website while the "homepage reviews" switch is on."""
 
     __tablename__ = "order_reviews"
 
@@ -38,8 +39,10 @@ class OrderReview(Base):
     rating: Mapped[int] = mapped_column(SmallInteger)
     headline: Mapped[str] = mapped_column(String(120))
     reflections: Mapped[str] = mapped_column(Text)
-    status: Mapped[str] = mapped_column(String(12), default="pending")  # pending | approved | rejected
+    status: Mapped[str] = mapped_column(String(12), default="pending", index=True)  # pending | approved | rejected
     created_at: Mapped[datetime] = created_at_column()
+    moderated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    moderated_by: Mapped[str | None] = mapped_column(String(120), nullable=True)  # staff name, as site_settings.updated_by
 
 
 class GroupOrder(Base):

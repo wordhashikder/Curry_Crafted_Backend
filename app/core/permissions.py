@@ -12,6 +12,7 @@ MANAGE_SETTINGS = "manage_settings"
 MANAGE_MEDIA = "manage_media"
 MANAGE_PRODUCTS = "manage_products"  # view, create, edit, activate / deactivate, upload product images
 DELETE_PRODUCTS = "delete_products"  # permanent deletion
+MANAGE_REVIEWS = "manage_reviews"  # read customer reviews and approve / reject them
 
 CAPABILITIES: dict[str, set[str]] = {
     VIEW_DASHBOARD: set(ROLES),
@@ -19,6 +20,7 @@ CAPABILITIES: dict[str, set[str]] = {
     MANAGE_MEDIA: {SUPER_ADMIN},
     MANAGE_PRODUCTS: {SUPER_ADMIN, "Product Manager"},
     DELETE_PRODUCTS: {SUPER_ADMIN},
+    MANAGE_REVIEWS: {SUPER_ADMIN},
 }
 
 
