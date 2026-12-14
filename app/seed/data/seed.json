@@ -596,9 +596,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -648,9 +649,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -680,7 +682,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Lamb shoulder (40%), onion, tomato, **yoghurt (milk)**, rapeseed oil, ginger, garlic, Kashmiri chilli, ground spices, whole cardamom, clove, bay leaf, salt.",
       "allergens": [
         "milk"
@@ -699,9 +701,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": false,
@@ -733,7 +736,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Water, yellow split lentils (28%), onion, tomato, rapeseed oil, garlic, ginger, cumin seed, **mustard** seed, turmeric, dried chilli, coriander leaf, salt.",
       "allergens": [
         "mustard"
@@ -750,9 +753,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -804,9 +808,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": false,
@@ -1020,7 +1025,7 @@
         "vegan",
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Green mango (62%), rapeseed oil, **mustard** seed, chilli, fenugreek seed, turmeric, salt.",
       "allergens": [
         "mustard"
@@ -1079,10 +1084,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -1112,7 +1117,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken breast (36%), tomato, mixed peppers (14%), onion, rapeseed oil, green chilli, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -1131,10 +1136,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -1164,7 +1169,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Cooked basmati rice (44%), chicken tikka (28%) (chicken breast, **yoghurt (milk)**, spices), onion, rapeseed oil, ginger, garlic, mint, ground spices, saffron, salt.",
       "allergens": [
         "milk"
@@ -1184,10 +1189,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -1218,7 +1223,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Lamb shoulder (42%), onion, tomato, rapeseed oil, ginger, garlic, green pepper, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -1236,10 +1241,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -1269,7 +1274,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Minced lamb (46%), onion, garden peas (12%), tomato, rapeseed oil, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -1287,10 +1292,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": false,
@@ -1341,10 +1346,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -1377,7 +1382,7 @@
         "vegan",
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chickpeas (42%), tomato, onion, rapeseed oil, ginger, garlic, ground spices, dried mango powder, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -1394,10 +1399,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": false,
@@ -1429,7 +1434,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Spinach (44%), paneer (**milk**) (24%), onion, **cream (milk)**, rapeseed oil, garlic, ginger, green chilli, ground spices, salt.",
       "allergens": [
         "milk"
@@ -1449,10 +1454,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -1627,7 +1632,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Mixed vegetables (52%) (cauliflower, potato, peppers, carrot, green beans), tomato, onion, rapeseed oil, ginger, garlic, **mustard** seed, ground spices, coriander leaf, salt.",
       "allergens": [
         "mustard"
@@ -1644,10 +1649,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2044,7 +2049,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chicken breast (38%), tomato, onion, peppers, rapeseed oil, ginger, garlic, ground spices, coriander leaf, garam masala, salt.",
       "allergens": [],
       "mayContain": [
@@ -2062,9 +2067,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2094,7 +2100,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chicken tikka (40%) (chicken breast, **yoghurt (milk)**, spices), tomato, onion, peppers, rapeseed oil, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [
         "milk"
@@ -2113,9 +2119,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2145,7 +2152,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chicken breast (40%), onion, tomato, rapeseed oil, ginger, garlic, green pepper, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -2163,10 +2170,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2196,7 +2203,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken breast (34%), red lentils (14%), onion, tomato, pineapple, rapeseed oil, ginger, garlic, lemon juice, sugar, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -2213,10 +2220,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2246,7 +2253,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken breast (38%), tomato, onion, rapeseed oil, garlic, ginger, dried chilli, tamarind, fennel, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -2264,9 +2271,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2296,7 +2304,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken breast (36%), tomato, onion, rapeseed oil, sugar, tamarind, lemon juice, garlic, ginger, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -2314,10 +2322,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2347,7 +2355,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chicken breast (36%), spinach (24%), onion, tomato, rapeseed oil, garlic, ginger, **cream (milk)**, ground spices, salt.",
       "allergens": [
         "milk"
@@ -2366,9 +2374,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2398,7 +2407,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chicken tikka (42%) (chicken breast, **yoghurt (milk)**, spices), onion, tomato, rapeseed oil, ginger, garlic, green pepper, ground spices, coriander leaf, salt.",
       "allergens": [
         "milk"
@@ -2417,10 +2426,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2450,7 +2459,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken tikka (40%) (chicken breast, **yoghurt (milk)**, spices), peppers, onion, tomato, rapeseed oil, green chilli, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [
         "milk"
@@ -2469,9 +2478,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2501,7 +2511,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken tikka (40%) (chicken breast, **yoghurt (milk)**, spices), tomato, onion, rapeseed oil, garlic, ginger, dried chilli, tamarind, ground spices, salt.",
       "allergens": [
         "milk"
@@ -2520,10 +2530,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2553,7 +2563,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken tikka (38%) (chicken breast, **yoghurt (milk)**, spices), tomato, onion, rapeseed oil, sugar, tamarind, lemon juice, garlic, ginger, ground spices, salt.",
       "allergens": [
         "milk"
@@ -2572,9 +2582,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2624,9 +2635,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2656,7 +2668,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Chicken tikka (40%) (chicken breast, **yoghurt (milk)**, spices), onion, peppers, tomato, rapeseed oil, ginger, garlic, crushed coriander seed, ground spices, salt.",
       "allergens": [
         "milk"
@@ -2675,10 +2687,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2708,7 +2720,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken tikka (40%) (chicken breast, **yoghurt (milk)**, spices), tomato, onion, rapeseed oil, naga chilli pickle (3%), garlic, ginger, ground spices, salt.",
       "allergens": [
         "milk"
@@ -2727,9 +2739,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2759,7 +2772,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Chicken tikka (40%) (chicken breast, **yoghurt (milk)**, spices), tomato, onion, garlic (6%), rapeseed oil, green chilli, ginger, ground spices, coriander leaf, salt.",
       "allergens": [
         "milk"
@@ -2778,10 +2791,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2833,9 +2846,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2865,7 +2879,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Lamb shoulder (40%), tomato, onion, peppers, rapeseed oil, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -2883,9 +2897,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2915,7 +2930,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Lamb shoulder (40%), peppers, onion, tomato, rapeseed oil, green chilli, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -2933,10 +2948,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -2966,7 +2981,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Lamb shoulder (40%), tomato, onion, rapeseed oil, garlic, ginger, dried chilli, tamarind, fennel, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -2984,9 +2999,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3016,7 +3032,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Lamb shoulder (38%), tomato, onion, rapeseed oil, sugar, tamarind, lemon juice, garlic, ginger, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -3034,10 +3050,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3067,7 +3083,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Lamb shoulder (38%), spinach (24%), onion, tomato, rapeseed oil, garlic, ginger, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -3085,9 +3101,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3117,7 +3134,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Lamb shoulder (40%), tomato, onion, garlic (6%), rapeseed oil, green chilli, ginger, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -3135,10 +3152,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3170,7 +3187,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Potato (55%), tomato, onion, rapeseed oil, garlic, ginger, cumin seed, **mustard** seed, turmeric, ground spices, coriander leaf, salt.",
       "allergens": [
         "mustard"
@@ -3187,9 +3204,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3221,7 +3239,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Tomato, **paneer (milk)** (22%), garden peas (16%), onion, rapeseed oil, **cream (milk)**, ginger, garlic, ground spices, salt.",
       "allergens": [
         "milk"
@@ -3240,10 +3258,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3275,7 +3293,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Spinach (60%), onion, rapeseed oil, garlic, ginger, tomato, cumin seed, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -3292,10 +3310,10 @@
       },
       "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
       "preparation": [
-        "Cook from frozen — there is no need to defrost.",
-        "Microwave (800W): pierce the film, heat for 5 minutes, stir, then heat for a further 3–4 minutes.",
-        "Oven: empty into an ovenproof dish, cover and bake at 180°C fan for 35–40 minutes, stirring halfway.",
-        "Check the food is piping hot throughout before serving. Do not refreeze."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3327,7 +3345,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Mixed vegetables (50%) (cauliflower, potato, peppers, carrot, green beans), onion, tomato, rapeseed oil, green chilli, ginger, garlic, ground spices, coriander leaf, salt.",
       "allergens": [],
       "mayContain": [
@@ -3344,9 +3362,10 @@
       },
       "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
       "preparation": [
-        "Microwave (800W): pierce the film, heat for 3 minutes, stir, then heat for a further 1–2 minutes.",
-        "Hob: empty into a saucepan and warm over a medium heat for 6–8 minutes, stirring occasionally.",
-        "Check the food is piping hot throughout before serving. Do not reheat more than once."
+        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
+        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
+        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
+        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
       ],
       "servings": "",
       "active": true,
@@ -3430,7 +3449,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Spinach (32%), onion (26%), gram flour, rapeseed oil, coriander leaf, green chilli, cumin seed, raising agent, salt.",
       "allergens": [],
       "mayContain": [
@@ -3480,7 +3499,7 @@
         }
       ],
       "dietary": [],
-      "spiceLevel": 2,
+      "spiceLevel": 1,
       "ingredients": "Minced lamb (78%), onion, coriander leaf, mint, ginger, garlic, green chilli, ground spices, salt.",
       "allergens": [],
       "mayContain": [
@@ -3842,7 +3861,7 @@
       "dietary": [
         "vegetarian"
       ],
-      "spiceLevel": 3,
+      "spiceLevel": 2,
       "ingredients": "Sugar, water, red chilli (10%), spirit vinegar, garlic, cornflour, salt.",
       "allergens": [],
       "mayContain": [],

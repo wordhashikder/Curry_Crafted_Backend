@@ -34,17 +34,18 @@ from app.utils.dates import utcnow
 
 SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "data" / "seed.json"
 
-# Heat level mapping from Chilled Curry Company `heat_level` -> Curry Crafted `spiceLevel` (0-3):
+# Heat level mapping from Chilled Curry Company `heat_level` -> Curry Crafted `spiceLevel` (0-3, shown as 1-4 chillies):
 #   None / "mild"   -> 0 ("Mild")
-#   "medium"        -> 2 ("Medium")
-#   "slightly_hot"  -> 3 ("Hot" — displayed as SPICY on Chilled Curry; Curry Crafted has no tier between Medium and Hot)
-#   "hot"           -> 3 ("Hot")
+#   "medium"        -> 1 ("Medium")
+#   "slightly_hot"  -> 2 ("Hot" — displayed as SPICY on Chilled Curry)
+#   "hot"           -> 2 ("Hot")
+# Nothing is mapped to 3 ("Extra Hot"): the client chooses those dishes, so the Products module sets them by hand.
 HEAT_TO_SPICE: dict[str | None, int] = {
     None: 0,
     "mild": 0,
-    "medium": 2,
-    "slightly_hot": 3,
-    "hot": 3,
+    "medium": 1,
+    "slightly_hot": 2,
+    "hot": 2,
 }
 
 

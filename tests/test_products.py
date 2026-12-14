@@ -53,7 +53,7 @@ def form(**over) -> dict:
         "range": "chilled",
         "price": 8.49,
         "portion": "1 portion (400g)",
-        "spiceLevel": 2,
+        "spiceLevel": 1,
         "status": "published",
         "availability": "available",
         "dietary": "Gluten-free",

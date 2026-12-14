@@ -33,8 +33,8 @@ CATEGORY_LABELS = dict(CATEGORIES)
 RANGES: list[tuple[str, str]] = [("chilled", "Chilled"), ("frozen", "Frozen"), ("both", "Both")]
 STATUSES: list[tuple[str, str]] = [("draft", "Draft"), ("pending_review", "Pending Review"), ("approved", "Approved"), ("published", "Published")]
 STATUS_LABELS = dict(STATUSES)
-# Same words the website uses for spice levels 0-3.
-SPICE_LABELS = ["Mild", "Gentle Heat", "Medium", "Hot"]
+# Same words the website uses for spice levels 0-3, shown there as 1-4 chillies. Stored as the index (0 = Mild).
+SPICE_LABELS = ["Mild", "Medium", "Hot", "Extra Hot"]
 DIETARY_OPTIONS: list[tuple[str, str]] = [
     ("vegetarian", "Vegetarian (Veg)"),
     ("non-vegetarian", "Non-Vegetarian (Non-Veg)"),

@@ -23,7 +23,7 @@ def _cfg() -> Config:
 async def _rerun_0008() -> None:
     # Alembic's async env needs its own event loop, so it runs in a worker thread.
     await asyncio.to_thread(command.stamp, _cfg(), "0007")
-    await asyncio.to_thread(command.upgrade, _cfg(), "head")
+    await asyncio.to_thread(command.upgrade, _cfg(), "0008")  # this test is about 0008; later migrations have their own tests
 
 
 async def _snapshot(conn: asyncpg.Connection) -> list:
