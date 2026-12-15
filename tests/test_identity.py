@@ -368,9 +368,11 @@ async def test_migration_0011_creates_and_drops_password_resets():
         assert await conn.fetchval("SELECT to_regclass('public.password_resets')") is not None
         await asyncio.to_thread(command.downgrade, cfg, "0010")
         assert await conn.fetchval("SELECT to_regclass('public.password_resets')") is None
-        await asyncio.to_thread(command.upgrade, cfg, "0011")
+        await asyncio.to_thread(command.upgrade, cfg, "head")  # leave the shared test database at the latest revision
         assert await conn.fetchval("SELECT to_regclass('public.password_resets')") is not None
-        assert await conn.fetchval("SELECT version_num FROM alembic_version") == "0011"
+        from alembic.script import ScriptDirectory
+
+        assert await conn.fetchval("SELECT version_num FROM alembic_version") == ScriptDirectory.from_config(cfg).get_current_head()
     finally:
         await conn.close()
 

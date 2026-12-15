@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.context import Ctx
 from app.core.http import ApiError, invalid_fields
 from app.models import DeletedProduct, Product
+from app.services import categories_admin
 from app.utils.coerce import js_trim, num, whole
 from app.utils.dates import iso
 
@@ -120,7 +121,7 @@ def dietary_choice(p: Product) -> str:
     return "non-vegetarian"
 
 
-def admin_dto(p: Product, names: dict[int, str], frozen_enabled: bool) -> dict[str, Any]:
+def admin_dto(p: Product, names: dict[int, str], frozen_enabled: bool, labels: dict[str, str] | None = None) -> dict[str, Any]:
     cover, gallery = cover_and_gallery(p)
     variant = p.variants[0] if p.variants else {}
     return {
@@ -129,7 +130,7 @@ def admin_dto(p: Product, names: dict[int, str], frozen_enabled: bool) -> dict[s
         "sku": p.sku or "",
         "name": p.name,
         "category": p.category,
-        "categoryLabel": CATEGORY_LABELS.get(p.category, p.category.title()),
+        "categoryLabel": (labels or CATEGORY_LABELS).get(p.category) or CATEGORY_LABELS.get(p.category, p.category.title()),
         "range": p.range,
         "pricePence": int(variant.get("pricePence", 0)),
         "portion": variant.get("label", ""),
@@ -165,10 +166,11 @@ def admin_dto(p: Product, names: dict[int, str], frozen_enabled: bool) -> dict[s
     }
 
 
-def options() -> dict[str, Any]:
-    """Choices for the filters and the form, so the dashboard never hard-codes them."""
+async def options(session: AsyncSession) -> dict[str, Any]:
+    """Choices for the filters and the form, so the dashboard never hard-codes them. Categories come from the Categories module."""
+    cats = await categories_admin.all_rows(session)
     return {
-        "categories": [{"value": v, "label": label} for v, label in CATEGORIES],
+        "categories": [{"value": c.key, "label": c.name if c.active else f"{c.name} (inactive)", "active": c.active} for c in cats],
         "ranges": [{"value": v, "label": label} for v, label in RANGES],
         "statuses": [{"value": v, "label": label} for v, label in STATUSES],
         "spiceLevels": [{"value": i, "label": label} for i, label in enumerate(SPICE_LABELS)],
@@ -346,7 +348,8 @@ async def parse_product(session: AsyncSession, body: dict[str, Any], existing: P
         fields["name"] = "Another product already has this name."
 
     category = body.get("category")
-    if category not in CATEGORY_LABELS:
+    # Only active categories can be chosen, but a product may stay in a category that was deactivated after it was assigned.
+    if not isinstance(category, str) or not (category in await categories_admin.active_keys(session) or (existing and category == existing.category)):
         fields["category"] = "Choose a category."
         category = existing.category if existing else "chicken"
     range_ = body.get("range")

@@ -21,6 +21,7 @@ class Customer(Base):
     marketing_email: Mapped[bool] = mapped_column(Boolean, default=False)
     marketing_sms: Mapped[bool] = mapped_column(Boolean, default=False)
     order_updates: Mapped[bool] = mapped_column(Boolean, default=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")  # false = deactivated by staff: cannot sign in
     created_at: Mapped[datetime] = created_at_column()
 
 
@@ -52,9 +53,10 @@ class RewardTransaction(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id", ondelete="CASCADE"), index=True)
     order_id: Mapped[int | None] = mapped_column(ForeignKey("orders.id", ondelete="SET NULL"), nullable=True)
-    kind: Mapped[str] = mapped_column(String(20))  # earn | redeem | referral
+    kind: Mapped[str] = mapped_column(String(20))  # earn | redeem | referral | adjustment
     points: Mapped[int] = mapped_column(Integer)
     description: Mapped[str] = mapped_column(Text)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("staff.id", ondelete="SET NULL"), nullable=True)  # staff member, for adjustments
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
@@ -69,3 +71,15 @@ class Referral(Base):
     reward_points: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     qualified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class CustomerNote(Base):
+    """Internal support notes. Never shown on the website or in the customer's account."""
+
+    __tablename__ = "customer_notes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id", ondelete="CASCADE"), index=True)
+    staff_id: Mapped[int | None] = mapped_column(ForeignKey("staff.id", ondelete="SET NULL"), nullable=True)
+    body: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = created_at_column()

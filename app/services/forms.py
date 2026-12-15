@@ -18,7 +18,15 @@ async def submit(ctx: Ctx, kind: str, body: Json) -> dict[str, bool]:
             fields["consent"] = "Please confirm you'd like to receive our emails."
         if fields:
             raise ApiError(next(iter(fields.values())), 422, {"fields": fields})
-        await ctx.session.execute(insert(NewsletterSubscriber).values(email=email).on_conflict_do_nothing(index_elements=["email"]))
+        source = body.get("source") if body.get("source") in ("website", "checkout", "account", "contact") else "website"
+        stmt = insert(NewsletterSubscriber).values(email=email, status="subscribed", source=source, consented_at=ctx.now)
+        # Someone who unsubscribed and signs up again has given fresh consent; a current subscriber is left untouched.
+        stmt = stmt.on_conflict_do_update(
+            index_elements=["email"],
+            set_={"status": "subscribed", "consented_at": ctx.now, "unsubscribed_at": None, "source": source},
+            where=NewsletterSubscriber.status == "unsubscribed",
+        )
+        await ctx.session.execute(stmt)
         return {"subscribed": True}
     if kind == "contact":
         name = text(body.get("name"), 120)

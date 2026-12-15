@@ -48,6 +48,13 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     smtp_from: str | None = None  # e.g. "Curry Crafted <hello@currycrafted.co.uk>"
 
+    # Stripe (hosted Checkout). Secrets live ONLY in environment variables. Without STRIPE_SECRET_KEY the shop keeps its
+    # test-card demo checkout. The webhook secret ("whsec_...") belongs to the endpoint https://<api>/api/v1/stripe/webhook.
+    stripe_secret_key: SecretStr | None = None
+    stripe_webhook_secret: SecretStr | None = None
+    stripe_api_base: str = "https://api.stripe.com"
+    stripe_checkout_minutes: int = 60  # how long an unpaid Checkout page stays open before the order is released (30-1440)
+
     # Interactive API documentation (/api/docs). Default: on outside production, off in production.
     api_docs_enabled: bool | None = None
 
@@ -71,6 +78,11 @@ class Settings(BaseSettings):
     @classmethod
     def _trim_url(cls, value: str | None) -> str | None:
         return value.strip().rstrip("/") if value and value.strip() else None
+
+    @property
+    def stripe_enabled(self) -> bool:
+        key = self.stripe_secret_key.get_secret_value().strip() if self.stripe_secret_key else ""
+        return key.startswith(("sk_", "rk_"))
 
     @property
     def is_production(self) -> bool:

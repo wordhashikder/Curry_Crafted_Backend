@@ -186,6 +186,8 @@ async def login(ctx: Ctx, body: Json) -> LoginResult:
             )  # type: ignore[union-attr]
         raise ApiError("That's a customer account. Please sign in on the Curry Crafted website.", 403, {"code": "wrong_portal", "portal": "storefront", "role": CUSTOMER_ROLE})
 
+    if kind == "customer" and customer is not None and not customer.active:
+        raise ApiError("This account has been deactivated. Please contact Curry Crafted if you think this is a mistake.", 403, {"code": "account_deactivated"})
     if kind == "staff":
         assert staff is not None
         cookie = await staff_auth.open_session(ctx, staff, password)

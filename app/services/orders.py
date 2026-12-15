@@ -11,7 +11,7 @@ from app.core.context import Ctx
 from app.core.http import ApiError
 from app.core.security import random_code
 from app.models import Address, Customer, Order, OrderItem, Referral, RewardTransaction
-from app.services import notifications
+from app.services import notifications, stripe_client
 from app.services.catalog import check_postcode, get_bundles, get_products
 from app.services.pricing import build_quote
 from app.services.rewards import reward_balance
@@ -21,8 +21,8 @@ from app.utils.coerce import EMAIL_RE, PHONE_RE, Json, num, obj, text, whole
 from app.utils.dates import add_months, iso
 
 
-def _payment_for(order: Order) -> dict[str, Any]:
-    return {"reference": order.reference, "totalPence": order.total_pence, "paid": order.payment_status == "paid", "postcode": order.address_postcode, "payment": {"mode": "demo"}}
+def _payment_for(order: Order, payment: dict[str, Any] | None = None) -> dict[str, Any]:
+    return {"reference": order.reference, "totalPence": order.total_pence, "paid": order.payment_status == "paid", "postcode": order.address_postcode, "payment": payment or {"mode": "demo"}}
 
 
 async def _lock(ctx: Ctx, key: str) -> None:
@@ -85,7 +85,15 @@ async def create_order(ctx: Ctx, body: Json, customer: Customer | None) -> dict[
     await _lock(ctx, f"idem:{idempotency_key}")
     existing = await ctx.session.scalar(select(Order).where(Order.idempotency_key == idempotency_key))
     if existing:
+        if existing.payment_mode == "stripe" and existing.payment_status != "paid":
+            from app.services import payments  # local import: payments builds on this module
+
+            return _payment_for(existing, await payments.resume_checkout(ctx, existing))
         return _payment_for(existing)
+    if stripe_client.enabled():
+        from app.services import payments
+
+        await payments.sweep_stale(ctx)  # release stock held by abandoned Checkout pages
 
     # Re-price everything at the moment of ordering.
     redeem = whole(body.get("redeemPoints"))
@@ -97,6 +105,7 @@ async def create_order(ctx: Ctx, body: Json, customer: Customer | None) -> dict[
         promo_code=text(body.get("promoCode"), 40) or None,
         redeem_points=redeem if redeem is not None else 0,
         customer_id=customer.id if customer else None,
+        lock_promo=True,  # a code with a usage limit can't be redeemed past the limit by two orders at once
     )
     if not quote["canCheckout"]:
         raise ApiError(quote["blockers"][0] if quote["blockers"] else "Your basket can't be checked out yet.", 409, {"quote": quote})
@@ -201,6 +210,10 @@ async def create_order(ctx: Ctx, body: Json, customer: Customer | None) -> dict[
         if not same and len(mine) < 10:
             ctx.session.add(Address(customer_id=customer.id, label="Address" if mine else "Home", line1=line1, line2=line2, city=city, postcode=postcode, is_default=not mine))
     await ctx.session.flush()
+    if stripe_client.enabled():
+        from app.services import payments
+
+        return _payment_for(order, await payments.start_checkout(ctx, order, sum(ln["qty"] for ln in quote["lines"])))
     return _payment_for(order)
 
 

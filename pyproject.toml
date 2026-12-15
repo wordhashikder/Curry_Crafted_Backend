@@ -10,6 +10,7 @@ dependencies = [
     "asyncpg>=0.32.0",
     "cloudinary>=1.47.0",
     "fastapi>=0.165.2",
+    "httpx>=0.29.0",
     "pydantic-settings>=2.16.4",
     "python-multipart>=0.0.34",
     "sqlalchemy[asyncio]>=2.1.10",
@@ -19,7 +20,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",

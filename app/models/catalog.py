@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -90,6 +90,7 @@ class ChilledPostcode(Base):
 
     prefix: Mapped[str] = mapped_column(String(8), primary_key=True)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    label: Mapped[str] = mapped_column(String(80), default="")  # optional area name shown in Delivery Management, e.g. "Watford"
 
 
 class FrozenRestriction(Base):
@@ -111,3 +112,47 @@ class PromoCode(Base):
     min_spend_pence: Mapped[int] = mapped_column(Integer, default=0)
     description: Mapped[str] = mapped_column(Text, default="")
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Campaign rules, all optional. Enforced by the backend when the basket is priced and when the order is placed.
+    scope: Mapped[str] = mapped_column(String(10), default="all", server_default="all")  # all | products | bundles: what the discount applies to
+    new_customers_only: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    starts_on: Mapped[str | None] = mapped_column(String(10), nullable=True)  # YYYY-MM-DD, London
+    ends_on: Mapped[str | None] = mapped_column(String(10), nullable=True)  # last day the code works
+    usage_limit: Mapped[int | None] = mapped_column(Integer, nullable=True)  # total uses across all customers
+    per_customer_limit: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class Category(Base):
+    """Catalogue categories managed in the admin Categories module. products.category stores the `key`, which never changes
+    after creation, so renaming a category can't detach its products."""
+
+    __tablename__ = "categories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(40), unique=True)
+    name: Mapped[str] = mapped_column(String(80))
+    description: Mapped[str] = mapped_column(Text, default="")
+    display_order: Mapped[int] = mapped_column(Integer, default=0)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class MealPlanOffering(Base):
+    """A subscription plan the business offers (five-day box, seven-day plan...). Customers' own plans are MealPlan rows.
+    A NULL price is "TBC" until the client approves it, and a plan without a price can't be switched on."""
+
+    __tablename__ = "meal_plan_offerings"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120), unique=True)
+    description: Mapped[str] = mapped_column(Text, default="")
+    frequency: Mapped[str] = mapped_column(String(12), default="weekly")  # weekly | fortnightly | monthly
+    billing_confirmed: Mapped[bool] = mapped_column(Boolean, default=False)
+    bundle_id: Mapped[int | None] = mapped_column(ForeignKey("bundles.id", ondelete="SET NULL"), nullable=True)
+    price_pence: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    active: Mapped[bool] = mapped_column(Boolean, default=False)
+    sort_order: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

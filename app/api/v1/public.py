@@ -8,7 +8,8 @@ from sqlalchemy import text as sql_text
 from app.api.deps import get_ctx, json_body
 from app.core.context import Ctx
 from app.core.http import ApiError, respond
-from app.services import forms
+from app.services import faqs as faqs_service
+from app.services import forms, stripe_client
 from app.services import reviews as reviews_service
 from app.services.catalog import check_postcode, frozen_restrictions, get_bundles, get_products, search_products
 from app.services.customers import POSTCODE_COOKIE, current_customer, customer_dto, postcode_cookie
@@ -35,7 +36,13 @@ async def session(request: Request, ctx: Ctx = Depends(get_ctx)):
 
 @router.get("/config")
 async def config(request: Request, ctx: Ctx = Depends(get_ctx)):
-    return respond(request, {"config": ctx.config, "stripeEnabled": False, "settings": ctx.settings.dto()})
+    return respond(request, {"config": ctx.config, "stripeEnabled": stripe_client.enabled(), "settings": ctx.settings.dto()})
+
+
+@router.get("/faqs")
+async def faqs(request: Request, ctx: Ctx = Depends(get_ctx)):
+    """Active FAQ items written in the dashboard, in display order."""
+    return respond(request, {"faqs": await faqs_service.public(ctx)})
 
 
 @router.get("/settings")

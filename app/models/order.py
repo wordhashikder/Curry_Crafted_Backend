@@ -47,6 +47,20 @@ class Order(Base):
     frozen_estimate: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Kitchen workflow, kept beside (not inside) the order status: awaiting | in_progress | packed.
+    packing_status: Mapped[str] = mapped_column(String(12), default="awaiting", server_default="awaiting")
+    refunded_pence: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # money returned so far (Stripe refunds)
+
+
+class ProductionRun(Base):
+    """Where the kitchen is with a day's production: planned | in_progress | completed | on_hold. No row means planned."""
+
+    __tablename__ = "production_runs"
+
+    day: Mapped[str] = mapped_column(String(10), primary_key=True)  # YYYY-MM-DD
+    status: Mapped[str] = mapped_column(String(12))
+    updated_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class OrderItem(Base):

@@ -45,3 +45,22 @@ async def take_stock(ctx: Ctx, lines: list[dict[str, Any]]) -> None:
             raise ApiError(msg, 409)
     for row in rows:
         row.stock_qty -= need[row.id]
+
+
+async def restore_stock(ctx: Ctx, items: list[Any]) -> None:
+    """Puts the portions of a cancelled order back (order items: product lines and the dishes inside bundles)."""
+    need: dict[int, int] = defaultdict(int)
+    for it in items:
+        if it.kind == "product" and it.ref_id:
+            need[it.ref_id] += it.quantity
+        for c in it.contents or []:
+            need[c["productId"]] += c["qty"] * it.quantity
+    if not need:
+        return
+    rows = (
+        await ctx.session.scalars(
+            select(Product).where(Product.id.in_(list(need)), Product.stock_tracked.is_(True)).order_by(Product.id).with_for_update().execution_options(populate_existing=True)
+        )
+    ).all()
+    for row in rows:
+        row.stock_qty += need[row.id]

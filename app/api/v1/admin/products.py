@@ -14,6 +14,7 @@ audit-logged. JSON bodies are required for changes (CSRF protection, see deps.js
 covered by the Origin check in app/main.py.
 """
 
+import re
 from datetime import date
 from typing import Any
 
@@ -26,7 +27,7 @@ from app.core.context import Ctx
 from app.core.http import ApiError, respond
 from app.core.permissions import DELETE_PRODUCTS, MANAGE_PRODUCTS
 from app.models import MediaAsset, Product, Staff
-from app.services import audit, media
+from app.services import audit, categories_admin, media
 from app.services import products_admin as svc
 
 router = APIRouter(prefix="/admin/products")
@@ -37,7 +38,7 @@ ProductId = Path(ge=1, le=2_147_483_647)
 def _filters(q: str, category: str, range_: str, status: str, availability: str) -> dict[str, str]:
     return {
         "q": q.strip()[:80],
-        "category": category if category in svc.CATEGORY_LABELS else "",
+        "category": category if re.fullmatch(r"[a-z0-9-]{1,40}", category) else "",
         "range_": range_ if range_ in ("chilled", "frozen", "both") else "",
         "state": status if status in ("active", "deactivated") else "",
         "avail": availability if availability in ("available", "unavailable") else "",
@@ -47,13 +48,14 @@ def _filters(q: str, category: str, range_: str, status: str, availability: str)
 async def _rows(ctx: Ctx, filters: dict[str, str]) -> tuple[list[dict[str, Any]], int]:
     everyone = await svc.all_products(ctx.session)
     names = {p.id: p.name for p in everyone}
-    rows = [svc.admin_dto(p, names, ctx.frozen_enabled) for p in everyone if svc.matches(p, **filters)]
+    labels = await categories_admin.labels(ctx.session)
+    rows = [svc.admin_dto(p, names, ctx.frozen_enabled, labels) for p in everyone if svc.matches(p, **filters)]
     return rows, len(everyone)
 
 
 async def _one(ctx: Ctx, p: Product) -> dict[str, Any]:
     names = {x.id: x.name for x in await svc.all_products(ctx.session)}
-    return svc.admin_dto(p, names, ctx.frozen_enabled)
+    return svc.admin_dto(p, names, ctx.frozen_enabled, await categories_admin.labels(ctx.session))
 
 
 @router.get("")
@@ -68,7 +70,7 @@ async def list_products(
     _staff: Staff = Depends(require_staff(MANAGE_PRODUCTS)),
 ):
     rows, total = await _rows(ctx, _filters(q, category, range_, status, availability))
-    return respond(request, {"products": rows, "total": total, "frozenRangeEnabled": ctx.frozen_enabled, "options": svc.options()})
+    return respond(request, {"products": rows, "total": total, "frozenRangeEnabled": ctx.frozen_enabled, "options": await svc.options(ctx.session)})
 
 
 @router.get("/export")

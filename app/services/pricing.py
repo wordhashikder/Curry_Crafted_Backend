@@ -22,6 +22,7 @@ async def build_quote(
     redeem_points: int | None = 0,
     customer_id: int | None = None,
     fulfilment: Any = None,
+    lock_promo: bool = False,
 ) -> dict[str, Any]:
     config = ctx.config
     # Click & Collect is an explicit, whitelisted mode: anything else is a normal delivery quote.
@@ -354,18 +355,22 @@ async def build_quote(
     frozen = group("frozen")
     subtotal = sum(ln["lineTotalPence"] for ln in out if ln["purchasable"])
 
-    # Promotional code
+    # Promotional code. Campaign rules (dates, scope, new-customers-only, usage limits) are checked here, on the server.
     promo = None
     code = text(promo_code or "", 40).upper()
     if code:
-        row = await ctx.session.get(PromoCode, code)
+        from app.services import promotions  # local import: promotions builds on the models, not on pricing
+
+        row = await ctx.session.get(PromoCode, code, with_for_update=lock_promo)
+        verdict = await promotions.check(ctx, row, subtotal, out, customer_id) if row else None
         if not row or not row.active:
             promo = {"code": code, "valid": False, "message": "That code isn't recognised.", "discountPence": 0}
-        elif subtotal < row.min_spend_pence:
-            promo = {"code": code, "valid": False, "message": f"Spend {format_price(row.min_spend_pence)} or more to use {code}.", "discountPence": 0}
+        elif verdict and verdict["error"]:
+            promo = {"code": code, "valid": False, "message": verdict["error"], "discountPence": 0}
         else:
+            base = verdict["basePence"] if verdict else subtotal
             # Percentages round half-up to the nearest penny.
-            discount_pence = (subtotal * row.value + 50) // 100 if row.kind == "percent" else min(row.value, subtotal)
+            discount_pence = (base * row.value + 50) // 100 if row.kind == "percent" else min(row.value, base)
             promo = {"code": code, "valid": True, "message": row.description or "Code applied.", "discountPence": discount_pence}
     discount = promo["discountPence"] if promo and promo["valid"] else 0
 

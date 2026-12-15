@@ -38,7 +38,8 @@ async def current_customer(ctx: Ctx) -> Customer | None:
     if token:
         row = await ctx.session.get(CustomerSession, token_id(token))
         if row and row.expires_at > ctx.now:
-            customer = await ctx.session.get(Customer, row.customer_id)
+            found = await ctx.session.get(Customer, row.customer_id)
+            customer = found if found and found.active else None  # a deactivated account is signed out
     ctx.cache["customer"] = customer
     return customer
 
