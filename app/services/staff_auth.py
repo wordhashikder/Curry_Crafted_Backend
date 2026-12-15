@@ -10,7 +10,7 @@ from app.core.http import ApiError, CookieOp, invalid_fields
 from app.core.security import hash_password, needs_rehash, new_token, token_id, verify_password
 from app.models import Staff, StaffSession
 from app.services import audit
-from app.utils.coerce import Json
+from app.utils.coerce import Json, text
 from app.utils.dates import iso
 
 ADMIN_SESSION_COOKIE = "cc_admin_session"
@@ -22,6 +22,27 @@ MIN_STAFF_PASSWORD = 12
 
 def staff_dto(s: Staff) -> dict[str, Any]:
     return {"id": s.id, "name": s.name, "email": s.email, "role": s.role, "mustChangePassword": s.must_change_password, "lastLoginAt": iso(s.last_login_at)}
+
+
+def account_dto(s: Staff) -> dict[str, Any]:
+    """The signed-in member of staff's own account details, for the Settings page."""
+    return {**staff_dto(s), "passwordChangedAt": iso(s.password_changed_at), "createdAt": iso(s.created_at)}
+
+
+MAX_NAME = 120
+
+
+async def update_profile(ctx: Ctx, staff: Staff, body: Json) -> None:
+    """Staff can change their own display name. Email and role are managed by a Super Admin, never from here."""
+    name = " ".join(text(body.get("name"), MAX_NAME).split())
+    if len(name) < 2:
+        raise invalid_fields({"name": "Enter your full name."})
+    if any(ord(c) < 32 for c in name):
+        raise invalid_fields({"name": "Use letters, numbers and punctuation only."})
+    if name == staff.name:
+        return
+    audit.record(ctx, staff.id, "staff.profile_updated", f"staff:{staff.id}", {"from": staff.name, "to": name})
+    staff.name = name
 
 
 async def current_staff(ctx: Ctx) -> Staff | None:

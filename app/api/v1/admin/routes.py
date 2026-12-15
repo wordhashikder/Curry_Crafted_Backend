@@ -50,6 +50,24 @@ async def change_password(
     return respond(request, {"staff": staff_auth.staff_dto(staff)})
 
 
+@router.get("/account", summary="Your own account")
+async def get_account(request: Request, staff: Staff = Depends(require_staff(VIEW_DASHBOARD))):
+    return respond(request, {"account": staff_auth.account_dto(staff)})
+
+
+@router.put("/account", summary="Update your own account")
+async def update_account(
+    request: Request,
+    ctx: Ctx = Depends(get_ctx),
+    staff: Staff = Depends(require_staff(VIEW_DASHBOARD)),
+    body: dict[str, Any] = Depends(json_body),
+):
+    """Only the display name can be changed here. Every staff role may use it, and only on their own account."""
+    await staff_auth.update_profile(ctx, staff, body)
+    await ctx.session.commit()
+    return respond(request, {"account": staff_auth.account_dto(staff)})
+
+
 @router.get("/settings/frozen-range")
 async def get_frozen(request: Request, ctx: Ctx = Depends(get_ctx), _staff: Staff = Depends(require_staff(VIEW_DASHBOARD))):
     return respond(request, {"state": await read_frozen_state(ctx.session)})
