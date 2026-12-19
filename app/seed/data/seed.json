@@ -63,8 +63,8 @@
     },
     "guestCheckout": true,
     "contact": {
-      "email": "hello@currycrafted.example",
-      "phone": "To be confirmed",
+      "email": "info@currycrafted.co.uk",
+      "phone": "0121 496 0123",
       "address": "Curry Crafted kitchen address — to be confirmed",
       "hours": "Customer care hours — to be confirmed"
     },
@@ -173,7 +173,7 @@
     {
       "slug": "solo-supper",
       "name": "The Solo Artisan Box",
-      "description": "Pick any 1 curry, 1 rice, 1 naan and 1 artisan dessert — or upgrade to British Lamb for +£1.99",
+      "description": "Pick any 1 curry, 1 rice, 1 naan and 1 artisan dessert — or upgrade to lamb for +£1.99",
       "image": "/images/bundle-solo-supper.jpg",
       "range": "chilled",
       "serves": "Serves 1",
@@ -189,7 +189,7 @@
           {
             "id": "curries",
             "title": "Choose Your Curry",
-            "subtitle": "Choose 1 curry — or upgrade to British Lamb for +£1.99",
+            "subtitle": "Choose 1 curry — or upgrade to lamb for +£1.99",
             "requiredQty": 1,
             "includedSlugs": [
               "chicken-bhuna",
@@ -310,7 +310,7 @@
           {
             "id": "curries",
             "title": "Choose Your Curries",
-            "subtitle": "Choose 2 curries — or upgrade any to British Lamb for +£1.99 each",
+            "subtitle": "Choose 2 curries — or upgrade any to lamb for +£1.99 each",
             "requiredQty": 2,
             "includedSlugs": [
               "chicken-bhuna",
@@ -429,7 +429,7 @@
           {
             "id": "curries",
             "title": "Choose Your Curries",
-            "subtitle": "Choose 4 curries — or upgrade any to British Lamb for +£1.99 each",
+            "subtitle": "Choose 4 curries — or upgrade any to lamb for +£1.99 each",
             "requiredQty": 4,
             "includedSlugs": [
               "chicken-bhuna",

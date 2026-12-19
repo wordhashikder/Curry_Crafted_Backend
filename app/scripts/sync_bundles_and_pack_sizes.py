@@ -62,7 +62,7 @@ CHILLED_BUNDLES: dict[str, dict[str, Any]] = {
                 {
                     "id": "curries",
                     "title": "Pick Your Chicken Curry",
-                    "subtitle": "Choose 1 curry — or upgrade to British Lamb for +£1.99",
+                    "subtitle": "Choose 1 curry — or upgrade to lamb for +£1.99",
                     "requiredQty": 1,
                     "includedSlugs": CURRY_INCLUDED,
                     "upgradeOptions": CURRY_UPGRADES,
@@ -116,7 +116,7 @@ CHILLED_BUNDLES: dict[str, dict[str, Any]] = {
                 {
                     "id": "curries",
                     "title": "Pick Your Chicken Curries",
-                    "subtitle": "Choose 2 curries — or upgrade any to British Lamb for +£1.99 each",
+                    "subtitle": "Choose 2 curries — or upgrade any to lamb for +£1.99 each",
                     "requiredQty": 2,
                     "includedSlugs": CURRY_INCLUDED,
                     "upgradeOptions": CURRY_UPGRADES,
@@ -163,7 +163,7 @@ CHILLED_BUNDLES: dict[str, dict[str, Any]] = {
                 {
                     "id": "curries",
                     "title": "Pick Your Chicken Curries",
-                    "subtitle": "Choose 4 curries — or upgrade any to British Lamb for +£1.99 each",
+                    "subtitle": "Choose 4 curries — or upgrade any to lamb for +£1.99 each",
                     "requiredQty": 4,
                     "includedSlugs": CURRY_INCLUDED,
                     "upgradeOptions": CURRY_UPGRADES,
