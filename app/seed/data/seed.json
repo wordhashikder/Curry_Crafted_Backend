@@ -173,7 +173,7 @@
     {
       "slug": "solo-supper",
       "name": "The Solo Artisan Box",
-      "description": "Pick any 1 curry, 1 rice, 1 naan and 1 artisan dessert — or upgrade to lamb for +£1.99",
+      "description": "Pick any 1 curry, 1 rice, 1 naan and 1 artisan dessert, or upgrade to lamb for +£1.99",
       "image": "/images/bundle-solo-supper.jpg",
       "range": "chilled",
       "serves": "Serves 1",
@@ -189,7 +189,7 @@
           {
             "id": "curries",
             "title": "Choose Your Curry",
-            "subtitle": "Choose 1 curry — or upgrade to lamb for +£1.99",
+            "subtitle": "Choose 1 curry, or upgrade to lamb for +£1.99",
             "requiredQty": 1,
             "includedSlugs": [
               "chicken-bhuna",
@@ -274,7 +274,7 @@
           },
           {
             "id": "sheek-kebabs",
-            "title": "Add Sheek Kebabs",
+            "title": "Add Seekh Kebabs",
             "pricePence": 199,
             "originalPricePence": 279,
             "requiredQty": 1,
@@ -288,7 +288,7 @@
     {
       "slug": "dinner-for-two",
       "name": "Artisan Starter Bundle",
-      "description": "2 Mint Sauce Pots included — plus pick 2 curries, 2 rices, 1 naan and 2 artisan desserts",
+      "description": "2 Mint Sauce Pots included, plus pick 2 curries, 2 rice portions, 1 naan and 2 artisan desserts",
       "image": "/images/bundle-dinner-for-two.jpg",
       "range": "chilled",
       "serves": "Serves 2",
@@ -310,7 +310,7 @@
           {
             "id": "curries",
             "title": "Choose Your Curries",
-            "subtitle": "Choose 2 curries — or upgrade any to lamb for +£1.99 each",
+            "subtitle": "Choose 2 curries, or upgrade any to lamb for +£1.99 each",
             "requiredQty": 2,
             "includedSlugs": [
               "chicken-bhuna",
@@ -331,8 +331,8 @@
           },
           {
             "id": "rice",
-            "title": "Pick Your Rices",
-            "subtitle": "Choose 2 rices",
+            "title": "Pick Your Rice",
+            "subtitle": "Choose 2 rice portions",
             "requiredQty": 2,
             "includedSlugs": [
               "jeera-basmati-rice",
@@ -402,7 +402,7 @@
     {
       "slug": "family-table",
       "name": "The Family Feast",
-      "description": "2 Mint Sauce Pots & 2 Packs Poppadoms included — plus pick 4 curries, 4 rices, 2 naans and 2 artisan desserts",
+      "description": "2 Mint Sauce Pots & 2 Packs of Poppadoms included, plus pick 4 curries, 4 rice portions, 2 naans and 2 artisan desserts",
       "image": "/images/bundle-feast.jpg",
       "range": "chilled",
       "serves": "Serves 4",
@@ -429,7 +429,7 @@
           {
             "id": "curries",
             "title": "Choose Your Curries",
-            "subtitle": "Choose 4 curries — or upgrade any to lamb for +£1.99 each",
+            "subtitle": "Choose 4 curries, or upgrade any to lamb for +£1.99 each",
             "requiredQty": 4,
             "includedSlugs": [
               "chicken-bhuna",
@@ -450,8 +450,8 @@
           },
           {
             "id": "rice",
-            "title": "Pick Your Rices",
-            "subtitle": "Choose 4 rices",
+            "title": "Pick Your Rice",
+            "subtitle": "Choose 4 rice portions",
             "requiredQty": 4,
             "includedSlugs": [
               "jeera-basmati-rice",
@@ -594,12 +594,11 @@
         "protein": 11.8,
         "salt": 0.62
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -647,12 +646,11 @@
         "protein": 12.4,
         "salt": 0.68
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -699,12 +697,11 @@
         "protein": 13.6,
         "salt": 0.7
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": false,
@@ -716,7 +713,7 @@
     },
     {
       "slug": "tarka-dal",
-      "name": "Tarka Daal",
+      "name": "Tarka Dal",
       "range": "both",
       "category": "vegetarian",
       "shortDescription": "Split red lentils tempered with fried garlic.",
@@ -751,12 +748,11 @@
         "protein": 5.2,
         "salt": 0.55
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -806,12 +802,11 @@
         "protein": 8.4,
         "salt": 0.6
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": false,
@@ -856,11 +851,9 @@
         "protein": 3,
         "salt": 0.3
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 1–2",
       "active": true,
@@ -903,11 +896,9 @@
         "eggs"
       ],
       "nutrition": null,
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Reheat briefly in a dry pan or in the microwave."
       ],
       "servings": "Serves 2",
       "active": true,
@@ -947,11 +938,9 @@
         "mustard"
       ],
       "nutrition": null,
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2",
       "active": true,
@@ -966,8 +955,8 @@
       "name": "Mint Sauce",
       "range": "both",
       "category": "accompaniments",
-      "shortDescription": "Cool and creamy, our mint sauce offers a refreshing counterpoint with a burst of fresh, sweet mint yogurt.",
-      "description": "Cool and creamy, our mint sauce offers a refreshing counterpoint with a burst of fresh, sweet mint yogurt.",
+      "shortDescription": "Cool and creamy, our mint sauce offers a refreshing counterpoint with a burst of fresh, sweet mint yoghurt.",
+      "description": "Cool and creamy, our mint sauce offers a refreshing counterpoint with a burst of fresh, sweet mint yoghurt.",
       "image": "/images/products/mint-raita.jpg",
       "gallery": [
         "/images/products/mint-raita.jpg",
@@ -990,7 +979,7 @@
       ],
       "mayContain": [],
       "nutrition": null,
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
         "Ready to serve. Stir before serving and keep refrigerated once opened."
       ],
@@ -1032,7 +1021,7 @@
       ],
       "mayContain": [],
       "nutrition": null,
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
         "Ready to serve. Stir before serving and keep refrigerated once opened."
       ],
@@ -1082,12 +1071,11 @@
         "protein": 12,
         "salt": 0.58
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -1102,8 +1090,8 @@
       "name": "Chicken Jalfrezi",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Tender chicken pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato and onion sauce.",
-      "description": "Tender chicken pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato and onion sauce.",
+      "shortDescription": "Tender chicken pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato sauce.",
+      "description": "Tender chicken pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato sauce.",
       "image": "/images/products/chicken-jalfrezi.jpg",
       "gallery": [
         "/images/products/chicken-jalfrezi.jpg",
@@ -1134,12 +1122,11 @@
         "protein": 12.6,
         "salt": 0.64
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -1154,8 +1141,8 @@
       "name": "Chicken Tikka Biryani",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Tender Chicken Tikka cooked in rice with onions and spices.",
-      "description": "Tender Chicken Tikka cooked in rice with onions and spices.",
+      "shortDescription": "Tender chicken tikka cooked in rice with onions and spices.",
+      "description": "Tender chicken tikka cooked in rice with onions and spices.",
       "image": "/images/products/chicken-biryani.jpg",
       "gallery": [
         "/images/products/chicken-biryani.jpg",
@@ -1187,12 +1174,11 @@
         "protein": 8.6,
         "salt": 0.6
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -1239,12 +1225,11 @@
         "protein": 14.1,
         "salt": 0.72
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -1290,12 +1275,11 @@
         "protein": 12.9,
         "salt": 0.7
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": false,
@@ -1344,15 +1328,14 @@
         "protein": 5.9,
         "salt": 0.58
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
-      "active": true,
+      "active": false,
       "inStock": true,
       "maxPerOrder": 12,
       "popularity": 77,
@@ -1397,12 +1380,11 @@
         "protein": 5.4,
         "salt": 0.56
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": false,
@@ -1452,12 +1434,11 @@
         "protein": 7.2,
         "salt": 0.6
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -1472,8 +1453,8 @@
       "name": "Plain Boiled Rice",
       "range": "both",
       "category": "sides",
-      "shortDescription": "Fluffy, perfectly steamed rice, the ideal canvas to soak up your favourite curries.",
-      "description": "Fluffy, perfectly steamed rice, the ideal canvas to soak up your favourite curries.",
+      "shortDescription": "Fluffy, perfectly boiled rice, the ideal canvas to soak up your favourite curries.",
+      "description": "Fluffy, perfectly boiled rice, the ideal canvas to soak up your favourite curries.",
       "image": "/images/products/basmati-rice.jpg",
       "gallery": [
         "/images/products/basmati-rice.jpg",
@@ -1502,11 +1483,9 @@
         "protein": 3,
         "salt": 0.25
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 1–2",
       "active": true,
@@ -1521,8 +1500,8 @@
       "name": "Garlic Naan",
       "range": "both",
       "category": "sides",
-      "shortDescription": "Soft, fluffy naan infused with garlic and brushed with butter – the perfect aromatic accompaniment.",
-      "description": "Soft, fluffy naan infused with garlic and brushed with butter – the perfect aromatic accompaniment.",
+      "shortDescription": "Soft, fluffy naan infused with garlic and brushed with butter, the perfect aromatic accompaniment.",
+      "description": "Soft, fluffy naan infused with garlic and brushed with butter, the perfect aromatic accompaniment.",
       "image": "/images/products/garlic-naan.jpg",
       "gallery": [
         "/images/products/garlic-naan.jpg",
@@ -1549,11 +1528,9 @@
         "eggs"
       ],
       "nutrition": null,
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Reheat briefly in a dry pan or in the microwave."
       ],
       "servings": "Serves 2",
       "active": true,
@@ -1568,8 +1545,8 @@
       "name": "Vegetable Samosas",
       "range": "both",
       "category": "sides",
-      "shortDescription": "Crisp pastry parcels of spiced potato and pea. 500g pack.",
-      "description": "Hand-folded pastry filled with spiced potato, peas and coriander. Bake from frozen until blistered and crisp.",
+      "shortDescription": "Crisp pastry parcels of spiced potato and pea.",
+      "description": "Hand-folded pastry filled with spiced potato, peas and coriander. Bake until blistered and crisp.",
       "image": "/images/products/vegetable-samosas.jpg",
       "gallery": [
         "/images/products/vegetable-samosas.jpg",
@@ -1596,11 +1573,9 @@
         "sesame"
       ],
       "nutrition": null,
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2",
       "active": false,
@@ -1647,12 +1622,11 @@
         "protein": 2.4,
         "salt": 0.5
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -1773,8 +1747,8 @@
       "name": "Chocolate Fudge Cake",
       "range": "both",
       "category": "desserts",
-      "shortDescription": "Rich, dense chocolate fudge cake: an intensely satisfying and decadent end to any meal.",
-      "description": "Rich, dense chocolate fudge cake: an intensely satisfying and decadent end to any meal.",
+      "shortDescription": "Rich, dense chocolate fudge cake, an intensely satisfying and decadent end to any meal.",
+      "description": "Rich, dense chocolate fudge cake, an intensely satisfying and decadent end to any meal.",
       "image": "/images/products/chocolate-fudge-cake.jpg",
       "gallery": [
         "/images/products/chocolate-fudge-cake.jpg"
@@ -1983,8 +1957,8 @@
       "name": "Vanilla Ice Cream",
       "range": "both",
       "category": "desserts",
-      "shortDescription": "Rich, creamy vanilla ice cream – a cool, sweet finish to your meal.",
-      "description": "Rich, creamy vanilla ice cream – a cool, sweet finish to your meal.",
+      "shortDescription": "Rich, creamy vanilla ice cream, a cool, sweet finish to your meal.",
+      "description": "Rich, creamy vanilla ice cream, a cool, sweet finish to your meal.",
       "image": "/images/products/vanilla-ice-cream.jpg",
       "gallery": [
         "/images/products/vanilla-ice-cream.jpg"
@@ -2065,12 +2039,11 @@
         "protein": 12.9,
         "salt": 0.62
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2117,12 +2090,11 @@
         "protein": 13.6,
         "salt": 0.68
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2168,12 +2140,11 @@
         "protein": 13.2,
         "salt": 0.66
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2218,12 +2189,11 @@
         "protein": 12.6,
         "salt": 0.6
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2269,12 +2239,11 @@
         "protein": 12.8,
         "salt": 0.7
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2320,12 +2289,11 @@
         "protein": 12.1,
         "salt": 0.64
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2372,12 +2340,11 @@
         "protein": 12.9,
         "salt": 0.58
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2392,8 +2359,8 @@
       "name": "Chicken Tikka Bhuna",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Tender Chicken Tikka cooked in an authentically spiced rich tomato and onion sauce.",
-      "description": "Tender Chicken Tikka cooked in an authentically spiced rich tomato and onion sauce.",
+      "shortDescription": "Tender chicken tikka cooked in an authentically spiced, rich tomato and onion sauce.",
+      "description": "Tender chicken tikka cooked in an authentically spiced, rich tomato and onion sauce.",
       "image": "/images/products/chicken-tikka-bhuna.jpg",
       "gallery": [
         "/images/products/chicken-tikka-bhuna.jpg",
@@ -2424,12 +2391,11 @@
         "protein": 14.0,
         "salt": 0.7
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2444,8 +2410,8 @@
       "name": "Chicken Tikka Jalfrezi",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Tender chicken tikka pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato and onion sauce.",
-      "description": "Tender chicken tikka pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato and onion sauce.",
+      "shortDescription": "Tender chicken tikka pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato sauce.",
+      "description": "Tender chicken tikka pieces and crisp stir-fried onion and peppers unite in a vibrant, spiced tomato sauce.",
       "image": "/images/products/chicken-tikka-jalfrezi.jpg",
       "gallery": [
         "/images/products/chicken-tikka-jalfrezi.jpg",
@@ -2476,12 +2442,11 @@
         "protein": 13.4,
         "salt": 0.66
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2528,12 +2493,11 @@
         "protein": 13.5,
         "salt": 0.72
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2580,12 +2544,11 @@
         "protein": 12.8,
         "salt": 0.66
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2600,8 +2563,8 @@
       "name": "Chicken Tikka Korma",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Tender Chicken Tikka cooked in a rich, sweet and creamy coconut, almond and onion sauce.",
-      "description": "Tender Chicken Tikka cooked in a rich, sweet and creamy coconut, almond and onion sauce.",
+      "shortDescription": "Tender chicken tikka cooked in a rich, sweet and creamy coconut, almond and onion sauce.",
+      "description": "Tender chicken tikka cooked in a rich, sweet and creamy coconut, almond and onion sauce.",
       "image": "/images/products/chicken-tikka-korma.jpg",
       "gallery": [
         "/images/products/chicken-tikka-korma.jpg",
@@ -2633,12 +2596,11 @@
         "protein": 12.6,
         "salt": 0.58
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2650,11 +2612,11 @@
     },
     {
       "slug": "kahari-chicken-tikka",
-      "name": "Kahari Chicken Tikka",
+      "name": "Karahi Chicken Tikka",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Chargrilled Chicken Tikka cooked in a rich pepper and onion sauce.",
-      "description": "Chargrilled Chicken Tikka cooked in a rich pepper and onion sauce.",
+      "shortDescription": "Chargrilled chicken tikka cooked in a rich pepper and onion sauce.",
+      "description": "Chargrilled chicken tikka cooked in a rich pepper and onion sauce.",
       "image": "/images/products/kahari-chicken-tikka.jpg",
       "gallery": [
         "/images/products/kahari-chicken-tikka.jpg",
@@ -2685,12 +2647,11 @@
         "protein": 13.5,
         "salt": 0.68
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2737,12 +2698,11 @@
         "protein": 13.4,
         "salt": 0.74
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2757,8 +2717,8 @@
       "name": "North Indian Garlic Chilli Chicken Tikka",
       "range": "both",
       "category": "chicken",
-      "shortDescription": "Chicken Tikka simmered in a rich garlic, chilli and onion sauce.",
-      "description": "Chicken Tikka simmered in a rich garlic, chilli and onion sauce.",
+      "shortDescription": "Chicken tikka simmered in a rich garlic, chilli and onion sauce.",
+      "description": "Chicken tikka simmered in a rich garlic, chilli and onion sauce.",
       "image": "/images/products/north-indian-garlic-chilli-chicken-tikka.jpg",
       "gallery": [
         "/images/products/north-indian-garlic-chilli-chicken-tikka.jpg",
@@ -2789,12 +2749,11 @@
         "protein": 13.3,
         "salt": 0.7
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2844,12 +2803,11 @@
         "protein": 7.6,
         "salt": 0.6
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2895,12 +2853,11 @@
         "protein": 13.8,
         "salt": 0.7
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2915,8 +2872,8 @@
       "name": "Lamb Jalfrezi",
       "range": "both",
       "category": "lamb",
-      "shortDescription": "Spiced tender lamb cooked in a hot onion sauce with onions and peppers.",
-      "description": "Spiced tender lamb cooked in a hot onion sauce with onions and peppers.",
+      "shortDescription": "Tender spiced lamb cooked in a hot onion sauce with peppers.",
+      "description": "Tender spiced lamb cooked in a hot onion sauce with peppers.",
       "image": "/images/products/lamb-jalfrezi.jpg",
       "gallery": [
         "/images/products/lamb-jalfrezi.jpg",
@@ -2946,12 +2903,11 @@
         "protein": 13.6,
         "salt": 0.68
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -2997,12 +2953,11 @@
         "protein": 13.7,
         "salt": 0.72
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3048,12 +3003,11 @@
         "protein": 12.9,
         "salt": 0.66
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3099,12 +3053,11 @@
         "protein": 13.5,
         "salt": 0.62
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3150,12 +3103,11 @@
         "protein": 13.6,
         "salt": 0.7
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3202,12 +3154,11 @@
         "protein": 2.0,
         "salt": 0.5
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3219,7 +3170,7 @@
     },
     {
       "slug": "matar-paneer",
-      "name": "Mattar Paneer",
+      "name": "Matar Paneer",
       "range": "both",
       "category": "vegetarian",
       "shortDescription": "Toasted paneer cubes and garden peas simmered in a rich onion sauce.",
@@ -3256,12 +3207,11 @@
         "protein": 6.8,
         "salt": 0.55
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3273,7 +3223,7 @@
     },
     {
       "slug": "saag-bhaji-curry",
-      "name": "Saag Bhajee Curry",
+      "name": "Saag Bhaji Curry",
       "range": "both",
       "category": "vegetarian",
       "shortDescription": "Spinach tossed with fried garlic and then simmered in a rich onion sauce.",
@@ -3308,12 +3258,11 @@
         "protein": 2.9,
         "salt": 0.48
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3328,8 +3277,8 @@
       "name": "Vegetable Jalfrezi",
       "range": "both",
       "category": "vegetarian",
-      "shortDescription": "Mixed vegetables simmered in a hot onion sauce with onions and peppers.",
-      "description": "Mixed vegetables simmered in a hot onion sauce with onions and peppers.",
+      "shortDescription": "Mixed vegetables simmered in a hot onion sauce with peppers.",
+      "description": "Mixed vegetables simmered in a hot onion sauce with peppers.",
       "image": "/images/products/vegetable-jalfrezi.jpg",
       "gallery": [
         "/images/products/vegetable-jalfrezi.jpg",
@@ -3360,12 +3309,11 @@
         "protein": 2.3,
         "salt": 0.5
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Important: Always ensure your meal is piping hot throughout before serving, do not reheat more than once.",
-        "Microwave: Remove outer lid, pierce film. Heat for 3–5 minutes, stirring halfway, until fully hot.",
-        "Oven: Transfer contents to an oven-safe dish, cover. Pre-heated oven 180°C, heat for 12–18 minutes, stir halfway through.",
-        "Hob: Pour into a saucepan, heat on medium, stir regularly until piping hot."
+        "Important: Heat until piping hot throughout (at least 75°C), stirring halfway where applicable. Allow to stand before serving, and do not reheat more than once.",
+        "Microwave: Heat for 3–4 minutes, stirring halfway, until piping hot throughout. Times vary by microwave.",
+        "Pan: Heat gently in a pan for 5–7 minutes, stirring, until piping hot throughout."
       ],
       "servings": "",
       "active": true,
@@ -3413,11 +3361,9 @@
         "protein": 15.8,
         "salt": 0.8
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3429,7 +3375,7 @@
     },
     {
       "slug": "saag-bhaji-fritters",
-      "name": "Saag Bhajee Fritters",
+      "name": "Saag Bhaji Fritters",
       "range": "both",
       "category": "sides",
       "shortDescription": "Sliced onion, spinach, herbs and chilli in a lightly spiced batter.",
@@ -3465,11 +3411,9 @@
         "protein": 6.4,
         "salt": 0.7
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3481,7 +3425,7 @@
     },
     {
       "slug": "seekh-kabab",
-      "name": "Sheek Kebabs",
+      "name": "Seekh Kebabs",
       "range": "both",
       "category": "sides",
       "shortDescription": "Skewered and seasoned minced chicken.",
@@ -3515,11 +3459,9 @@
         "protein": 19.4,
         "salt": 0.92
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3566,11 +3508,9 @@
         "protein": 5.1,
         "salt": 0.42
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3615,11 +3555,9 @@
         "protein": 3.2,
         "salt": 0.38
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3664,11 +3602,9 @@
         "protein": 3.4,
         "salt": 0.36
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3720,11 +3656,9 @@
         "protein": 7.8,
         "salt": 0.82
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Reheat briefly in a dry pan or in the microwave."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3772,11 +3706,9 @@
         "protein": 18.8,
         "salt": 2.4
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Microwave (800W): pierce the film and heat for 2 minutes.",
-        "Oven (breads and bhajis): place on a baking tray at 180°C fan for 4–6 minutes.",
-        "Check the food is piping hot throughout before serving."
+        "Follow the heating instructions on the pack."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3825,11 +3757,9 @@
         "protein": 13.2,
         "salt": 0.92
       },
-      "storage": "Keep frozen at -18°C or below. Put straight into the freezer when your delivery arrives. If the product has defrosted, keep it refrigerated, use within 24 hours and do not refreeze.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
-        "Cook from frozen.",
-        "Oven: place on a baking tray at 190°C fan for 10–12 minutes until piping hot.",
-        "Rice: microwave (800W) in the pierced pouch for 3–4 minutes."
+        "Reheat briefly in a dry pan or in the microwave."
       ],
       "servings": "Serves 2–3",
       "active": true,
@@ -3874,7 +3804,7 @@
         "protein": 0.4,
         "salt": 1.4
       },
-      "storage": "Keep refrigerated at 5°C or below and eat by the use-by date on the pack. Once opened, consume within 24 hours. Suitable for home freezing: freeze on the day of delivery and use within one month. Defrost fully in the fridge before reheating.",
+      "storage": "Keep refrigerated at 0–5°C and follow the use-by date.",
       "preparation": [
         "Ready to serve. Stir before serving and keep refrigerated once opened."
       ],
@@ -3924,7 +3854,7 @@
     },
     {
       "slug": "apple-and-passion-fruit",
-      "name": "Apple and Passion Fruit",
+      "name": "J2O Apple & Passion Fruit",
       "range": "both",
       "category": "drinks",
       "shortDescription": "A still J2O fruit blend with passion fruit.",
@@ -3951,7 +3881,7 @@
       "storage": "Store in a cool, dry place out of direct sunlight. Best served chilled. Once opened, keep refrigerated and drink within 24 hours.",
       "preparation": [],
       "servings": "",
-      "active": true,
+      "active": false,
       "inStock": true,
       "maxPerOrder": 12,
       "popularity": 0,
@@ -4094,10 +4024,10 @@
       ],
       "mayContain": [],
       "nutrition": null,
-      "storage": "Keep refrigerated at 5°C or below and drink by the use-by date on the bottle. Shake well before serving. Once opened, drink within 24 hours.",
+      "storage": "Keep refrigerated at 0–5°C and drink by the use-by date on the bottle. Shake well before serving. Once opened, drink within 24 hours.",
       "preparation": [],
       "servings": "",
-      "active": true,
+      "active": false,
       "inStock": true,
       "maxPerOrder": 12,
       "popularity": 0,

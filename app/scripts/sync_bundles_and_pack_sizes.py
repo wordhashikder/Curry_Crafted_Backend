@@ -88,7 +88,7 @@ CHILLED_BUNDLES: dict[str, dict[str, Any]] = {
                 },
                 {
                     "id": "sheek-kebabs",
-                    "title": "Add Sheek Kebabs",
+                    "title": "Add Seekh Kebabs",
                     "pricePence": 199,
                     "originalPricePence": 279,
                     "requiredQty": 1,

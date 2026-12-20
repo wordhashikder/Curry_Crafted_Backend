@@ -66,7 +66,7 @@ async def test_0008_fixes_a_live_like_database_and_is_a_no_op_the_second_time():
                 t
                 for t in (
                     {"solo-supper": ["Pick Your Rice", "Pick Your Naan", "Artisan Dessert"]}.get(slug)
-                    or (["Pick Your Rices", "Pick Your Naan", "Artisan Desserts"] if slug == "dinner-for-two" else ["Pick Your Rices", "Pick Your Naans", "Artisan Desserts"])
+                    or (["Pick Your Rice", "Pick Your Naan", "Artisan Desserts"] if slug == "dinner-for-two" else ["Pick Your Rice", "Pick Your Naans", "Artisan Desserts"])
                 )
             ]
         assert "Pick any 1 curry," in await conn.fetchval("SELECT description FROM bundles WHERE slug = 'solo-supper'")
