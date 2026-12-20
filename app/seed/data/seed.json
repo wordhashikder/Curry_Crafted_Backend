@@ -855,7 +855,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -900,7 +900,7 @@
       "preparation": [
         "Reheat briefly in a dry pan or in the microwave."
       ],
-      "servings": "Serves 2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -942,7 +942,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -983,7 +983,7 @@
       "preparation": [
         "Ready to serve. Stir before serving and keep refrigerated once opened."
       ],
-      "servings": "Serves 2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1025,7 +1025,7 @@
       "preparation": [
         "Ready to serve. Stir before serving and keep refrigerated once opened."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": false,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1487,7 +1487,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 1–2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1532,7 +1532,7 @@
       "preparation": [
         "Reheat briefly in a dry pan or in the microwave."
       ],
-      "servings": "Serves 2",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1577,7 +1577,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2",
+      "servings": "",
       "active": false,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1681,7 +1681,7 @@
         "Microwave (800W): heat from frozen for 3–4 minutes, then rest for 1 minute.",
         "Check it is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1734,7 +1734,7 @@
       "preparation": [
         "Defrost at room temperature for 1 hour, or microwave (800W) from frozen for 40 seconds for a warm, gooey middle."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1787,7 +1787,7 @@
         "Defrost at room temperature for 2–3 hours before serving.",
         "To serve warm: microwave (800W) a slice for 20–30 seconds."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1838,7 +1838,7 @@
         "Serve straight from the freezer. Leave at room temperature for 5 minutes for easier scooping.",
         "Do not refreeze once melted."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1890,7 +1890,7 @@
         "Serve straight from the freezer. Leave at room temperature for 5 minutes for easier scooping.",
         "Do not refreeze once melted."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1944,7 +1944,7 @@
         "Microwave (800W): heat from frozen for 3–4 minutes, then rest for 1 minute.",
         "Check it is piping hot throughout before serving. Do not refreeze."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -1995,7 +1995,7 @@
         "Serve straight from the freezer. Leave at room temperature for 5 minutes for easier scooping.",
         "Do not refreeze once melted."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3365,7 +3365,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3415,7 +3415,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3463,7 +3463,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3512,7 +3512,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3559,7 +3559,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3606,7 +3606,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3660,7 +3660,7 @@
       "preparation": [
         "Reheat briefly in a dry pan or in the microwave."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3710,7 +3710,7 @@
       "preparation": [
         "Follow the heating instructions on the pack."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3761,7 +3761,7 @@
       "preparation": [
         "Reheat briefly in a dry pan or in the microwave."
       ],
-      "servings": "Serves 2–3",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
@@ -3808,7 +3808,7 @@
       "preparation": [
         "Ready to serve. Stir before serving and keep refrigerated once opened."
       ],
-      "servings": "Serves 4",
+      "servings": "",
       "active": true,
       "inStock": true,
       "maxPerOrder": 12,
