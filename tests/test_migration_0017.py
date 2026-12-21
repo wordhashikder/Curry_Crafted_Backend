@@ -36,9 +36,9 @@ def _seed() -> list[dict]:
         return json.load(fh)["products"]
 
 
-def test_seed_has_the_agreed_wording_and_64_active_products():
+def test_seed_has_the_agreed_wording_and_62_active_products():
     products = _seed()
-    assert sum(1 for p in products if p["active"]) == 64
+    assert sum(1 for p in products if p["active"]) == 62  # 64 less the two ice creams hidden in 0019
     for slug in m.DEACTIVATE_SLUGS:
         assert next(p for p in products if p["slug"] == slug)["active"] is False
 

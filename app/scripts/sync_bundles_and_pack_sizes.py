@@ -1,4 +1,7 @@
-"""Synchronise 500g pack sizes across all products and Chilled Curry Company Meal Bundles.
+"""LEGACY — DO NOT RUN. Superseded by migrations 0016-0019 (pack sizes, bundle structure).
+Running it would put "Pack · 500g" on every product and restore the old rice/naan bundle steps.
+
+Synchronise 500g pack sizes across all products and Chilled Curry Company Meal Bundles.
 
 Safe and idempotent:
   1. Ensures every product in seed.json and PostgreSQL has "Pack · 500g" as its pack size label.

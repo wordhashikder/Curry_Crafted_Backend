@@ -218,142 +218,96 @@ async def test_frozen_range_off_hides_and_blocks_frozen(client):
             await s.commit()
 
 
-async def test_meal_bundle_4step_pricing_and_lamb_supplements(client):
+async def test_meal_bundles_as_specified_by_the_client(client):
+    """Customers choose curries and desserts only; Pilau Rice, Plain Naan, sauces and poppadoms are fixed and included."""
     b = Browser(client)
     bundles = (await b.call("GET", "/api/catalog/bundles")).json()["bundles"]
-    solo = next(x for x in bundles if x["slug"] == "solo-supper")
-    duo = next(x for x in bundles if x["slug"] == "dinner-for-two")
+    by_slug = {x["slug"]: x for x in bundles}
+    solo, duo, family = by_slug["solo-supper"], by_slug["dinner-for-two"], by_slug["family-table"]
+    assert (solo["pricePence"], duo["pricePence"], family["pricePence"]) == (999, 1999, 3999)
 
-    # Verify 4 selectable steps (curries, rice, naan, desserts) & option pricePence present
-    assert [s["id"] for s in solo["config"]["steps"]] == ["curries", "rice", "naan", "desserts"]
-    assert solo["config"]["fixedItems"] == []
-    assert all(opt["pricePence"] > 0 for st in solo["config"]["steps"] for opt in st["options"])
+    expected = {  # curries, desserts, fixed items as shown to the customer
+        "solo-supper": (1, 1, [("Pilau Rice", 1), ("Plain Naan", 1)]),
+        "dinner-for-two": (2, 2, [("Pilau Rice", 2), ("Plain Naan", 1), ("Mint Sauce", 2)]),
+        "family-table": (4, 2, [("Pilau Rice", 4), ("Plain Naan", 2), ("Mint Sauce", 2), ("Poppadoms", 2)]),
+    }
+    for slug, (curries, desserts, fixed) in expected.items():
+        cfg = by_slug[slug]["config"]
+        assert [s["id"] for s in cfg["steps"]] == ["curries", "desserts"]
+        assert [s["requiredQty"] for s in cfg["steps"]] == [curries, desserts]
+        assert [(f["name"], f["qty"]) for f in cfg["fixedItems"]] == fixed
+        curry_options = cfg["steps"][0]["options"]
+        free = {o["slug"] for o in curry_options if o["surchargePence"] == 0}
+        assert free == {"chicken-bhuna", "chicken-korma", "chicken-madras", "chicken-tikka-masala", "garden-vegetable-curry"}
+        assert {o["slug"]: o["surchargePence"] for o in curry_options if o["surchargePence"]} == {"lamb-bhuna": 199, "lamb-madras": 199}
+        assert {o["slug"] for o in cfg["steps"][1]["options"]} == {"apple-crumble", "brownie", "chocolate-fudge-cake", "cookie-dough", "sticky-toffee-pudding"}
+        assert all(o["surchargePence"] == 0 for o in cfg["steps"][1]["options"])
+        assert "ice-cream" not in {a["id"] for a in cfg["addons"]}  # ice creams are hidden, so their add-on is not offered
 
-    curry_step, rice_step, naan_step, dessert_step = solo["config"]["steps"]
-    chicken_opt = next(o for o in curry_step["options"] if o["surchargePence"] == 0)
-    lamb_opt = next(o for o in curry_step["options"] if o["surchargePence"] == 199)
-    rice_opt = rice_step["options"][0]
-    naan_opt = naan_step["options"][0]
-    cookie_opt = next(o for o in dessert_step["options"] if o["slug"] == "cookie-dough")
-    ice_cream_addon = next(a for a in solo["config"]["addons"] if a["id"] == "ice-cream")
+    curry_step, dessert_step = solo["config"]["steps"]
+    chicken = next(o for o in curry_step["options"] if o["slug"] == "chicken-korma")
+    veg = next(o for o in curry_step["options"] if o["slug"] == "garden-vegetable-curry")
+    lamb = next(o for o in curry_step["options"] if o["slug"] == "lamb-bhuna")
+    cookie = next(o for o in dessert_step["options"] if o["slug"] == "cookie-dough")
+    pakora_addon = next(a for a in solo["config"]["addons"] if a["id"] == "chicken-pakora")
 
-    # 1. Single meal deal (£9.99) with Chicken + Rice + Naan + Cookie Dough
-    q_base = (
-        await b.call(
-            "POST",
-            "/api/cart/quote",
-            {
-                "postcode": "DY9 8DU",
-                "lines": [
-                    {
-                        "key": "b:solo:1",
-                        "type": "bundle",
-                        "bundleId": solo["id"],
-                        "qty": 1,
-                        "selections": [
-                            {"productId": chicken_opt["productId"], "qty": 1, "stepId": "curries"},
-                            {"productId": rice_opt["productId"], "qty": 1, "stepId": "rice"},
-                            {"productId": naan_opt["productId"], "qty": 1, "stepId": "naan"},
-                            {"productId": cookie_opt["productId"], "qty": 1, "stepId": "desserts"},
-                        ],
-                    }
-                ],
-            },
-        )
-    ).json()["quote"]
-    ln_base = q_base["lines"][0]
-    assert ln_base["purchasable"] is True
-    assert ln_base["basePricePence"] == 999
-    assert ln_base["upgradePence"] == 0
-    assert ln_base["unitPricePence"] == 999
+    async def quote(bundle: dict, selections: list[dict], addons: list[dict] | None = None) -> dict:
+        line_ = {"key": "b:test", "type": "bundle", "bundleId": bundle["id"], "qty": 1, "selections": selections}
+        if addons:
+            line_["addons"] = addons
+        return (await b.call("POST", "/api/cart/quote", {"postcode": "DY9 8DU", "lines": [line_]})).json()["quote"]["lines"][0]
 
-    # 2. Single meal deal with 1 Lamb (+£1.99) + Add Ice Cream (+£1.50) = £13.48
-    q_lamb = (
-        await b.call(
-            "POST",
-            "/api/cart/quote",
-            {
-                "postcode": "DY9 8DU",
-                "lines": [
-                    {
-                        "key": "b:solo:2",
-                        "type": "bundle",
-                        "bundleId": solo["id"],
-                        "qty": 1,
-                        "selections": [
-                            {"productId": lamb_opt["productId"], "qty": 1, "stepId": "curries"},
-                            {"productId": rice_opt["productId"], "qty": 1, "stepId": "rice"},
-                            {"productId": naan_opt["productId"], "qty": 1, "stepId": "naan"},
-                            {"productId": cookie_opt["productId"], "qty": 1, "stepId": "desserts"},
-                        ],
-                        "addons": [{"addonId": "ice-cream", "items": [{"productId": ice_cream_addon["options"][0]["productId"], "qty": 1}]}],
-                    }
-                ],
-            },
-        )
-    ).json()["quote"]
-    ln_lamb = q_lamb["lines"][0]
-    assert ln_lamb["purchasable"] is True
-    assert ln_lamb["basePricePence"] == 999
-    assert ln_lamb["upgradePence"] == 199
-    assert ln_lamb["addonPence"] == 150
-    assert ln_lamb["unitPricePence"] == 1348
+    def sel(opt: dict, qty: int, step: str) -> dict:
+        return {"productId": opt["productId"], "qty": qty, "stepId": step}
 
-    # 3. 2-Person bundle (£19.99) with 2 Lamb curries (+£3.98) = £23.97
-    q_duo = (
-        await b.call(
-            "POST",
-            "/api/cart/quote",
-            {
-                "postcode": "DY9 8DU",
-                "lines": [
-                    {
-                        "key": "b:duo:1",
-                        "type": "bundle",
-                        "bundleId": duo["id"],
-                        "qty": 1,
-                        "selections": [
-                            {"productId": lamb_opt["productId"], "qty": 2, "stepId": "curries"},
-                            {"productId": rice_opt["productId"], "qty": 2, "stepId": "rice"},
-                            {"productId": naan_opt["productId"], "qty": 1, "stepId": "naan"},
-                            {"productId": cookie_opt["productId"], "qty": 2, "stepId": "desserts"},
-                        ],
-                    }
-                ],
-            },
-        )
-    ).json()["quote"]
-    ln_duo = q_duo["lines"][0]
-    assert ln_duo["purchasable"] is True
-    assert ln_duo["basePricePence"] == 1999
-    assert ln_duo["upgradePence"] == 398
-    assert ln_duo["unitPricePence"] == 2397
+    # 1. £9.99 with a chicken curry and a dessert; the fixed rice and naan come with it
+    base = await quote(solo, [sel(chicken, 1, "curries"), sel(cookie, 1, "desserts")])
+    assert base["purchasable"] is True and base["basePricePence"] == 999 and base["upgradePence"] == 0 and base["unitPricePence"] == 999
+    included = [(c["name"], c["qty"]) for c in base["contents"] if c.get("included")]
+    assert included == [("Pilau Rice", 1), ("Plain Naan", 1)]  # added automatically, shown as included
+    assert len(base["contents"]) == 4
 
-    # 4. Missing rice selection fails validation
-    q_bad = (
-        await b.call(
-            "POST",
-            "/api/cart/quote",
-            {
-                "postcode": "DY9 8DU",
-                "lines": [
-                    {
-                        "key": "b:solo:bad",
-                        "type": "bundle",
-                        "bundleId": solo["id"],
-                        "qty": 1,
-                        "selections": [
-                            {"productId": chicken_opt["productId"], "qty": 1, "stepId": "curries"},
-                            {"productId": naan_opt["productId"], "qty": 1, "stepId": "naan"},
-                            {"productId": cookie_opt["productId"], "qty": 1, "stepId": "desserts"},
-                        ],
-                    }
-                ],
-            },
-        )
-    ).json()["quote"]
-    assert q_bad["lines"][0]["purchasable"] is False
-    assert "Rice" in q_bad["lines"][0]["issue"]
+    # 2. The vegetarian curry is included in the price
+    vegetarian = await quote(solo, [sel(veg, 1, "curries"), sel(cookie, 1, "desserts")])
+    assert vegetarian["purchasable"] is True and vegetarian["unitPricePence"] == 999
+
+    # 3. One lamb curry (+£1.99) and one paid starter add-on (£1.99)
+    lamb_line = await quote(
+        solo, [sel(lamb, 1, "curries"), sel(cookie, 1, "desserts")], [{"addonId": "chicken-pakora", "items": [{"productId": pakora_addon["options"][0]["productId"], "qty": 1}]}]
+    )
+    assert lamb_line["purchasable"] is True and lamb_line["upgradePence"] == 199 and lamb_line["addonPence"] == 199 and lamb_line["unitPricePence"] == 1397
+
+    # 4. The supplement applies to each lamb curry selected: 2 lamb in the £19.99 bundle = +£3.98, 4 curries with 2 lamb in the family bundle
+    two_lamb = await quote(duo, [sel(lamb, 2, "curries"), sel(cookie, 2, "desserts")])
+    assert two_lamb["purchasable"] is True and two_lamb["basePricePence"] == 1999 and two_lamb["upgradePence"] == 398 and two_lamb["unitPricePence"] == 2397
+    family_line = await quote(family, [sel(lamb, 2, "curries"), sel(chicken, 1, "curries"), sel(veg, 1, "curries"), sel(cookie, 2, "desserts")])
+    assert family_line["purchasable"] is True and family_line["upgradePence"] == 398 and family_line["unitPricePence"] == 4397
+
+    # 5. A missing dessert fails validation
+    missing = await quote(solo, [sel(chicken, 1, "curries")])
+    assert missing["purchasable"] is False and "Dessert" in missing["issue"]
+
+    # 6. A basket saved before this change (it chose a rice and a naan) is asked to be rebuilt, not mispriced
+    rice_id = next(p for p in await products(b) if p["slug"] == "jeera-basmati-rice")["id"]
+    stale = await quote(solo, [sel(chicken, 1, "curries"), {"productId": rice_id, "qty": 1, "stepId": "rice"}, sel(cookie, 1, "desserts")])
+    assert stale["purchasable"] is False and "no longer available" in stale["issue"]
+
+    # 7. If an included item is switched off, the bundle cannot be sold without it
+    from sqlalchemy import update
+
+    from app.core.database import session_factory
+    from app.models import Product
+
+    async with session_factory()() as s:
+        await s.execute(update(Product).where(Product.slug == "butter-naan").values(active=False))
+        await s.commit()
+    try:
+        no_naan = await quote(solo, [sel(chicken, 1, "curries"), sel(cookie, 1, "desserts")])
+        assert no_naan["purchasable"] is False and "Plain Naan" in no_naan["issue"]
+    finally:
+        async with session_factory()() as s:
+            await s.execute(update(Product).where(Product.slug == "butter-naan").values(active=True))
+            await s.commit()
 
 
 async def test_phase5_delivery_rules_cutoff_tiers_and_validation(client, monkeypatch):

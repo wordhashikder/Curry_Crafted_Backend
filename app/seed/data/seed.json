@@ -173,18 +173,29 @@
     {
       "slug": "solo-supper",
       "name": "The Solo Artisan Box",
-      "description": "Pick any 1 curry, 1 rice, 1 naan and 1 artisan dessert, or upgrade to lamb for +£1.99",
+      "description": "1 Pilau Rice and 1 Plain Naan included, plus pick any 1 curry and 1 artisan dessert, or upgrade to lamb for +£1.99",
       "image": "/images/bundle-solo-supper.jpg",
       "range": "chilled",
       "serves": "Serves 1",
       "mainsCount": 1,
-      "sidesCount": 2,
+      "sidesCount": 1,
       "pricePence": 999,
       "sortOrder": 1,
       "tagline": "Your perfect solo curry night",
       "originalPricePence": 1319,
       "config": {
-        "fixedItems": [],
+        "fixedItems": [
+          {
+            "slug": "jeera-basmati-rice",
+            "label": "Pilau Rice",
+            "qty": 1
+          },
+          {
+            "slug": "butter-naan",
+            "label": "Plain Naan",
+            "qty": 1
+          }
+        ],
         "steps": [
           {
             "id": "curries",
@@ -195,7 +206,8 @@
               "chicken-bhuna",
               "chicken-korma",
               "chicken-madras",
-              "chicken-tikka-masala"
+              "chicken-tikka-masala",
+              "garden-vegetable-curry"
             ],
             "upgradeOptions": [
               {
@@ -207,33 +219,6 @@
                 "surchargePence": 199
               }
             ]
-          },
-          {
-            "id": "rice",
-            "title": "Pick Your Rice",
-            "subtitle": "Choose 1 rice",
-            "requiredQty": 1,
-            "includedSlugs": [
-              "jeera-basmati-rice",
-              "basmati-rice",
-              "egg-fried-rice",
-              "garlic-fried-rice",
-              "mushroom-pulao-rice"
-            ],
-            "upgradeOptions": []
-          },
-          {
-            "id": "naan",
-            "title": "Pick Your Naan",
-            "subtitle": "Choose 1 naan",
-            "requiredQty": 1,
-            "includedSlugs": [
-              "butter-naan",
-              "garlic-naan",
-              "peshawari-naan",
-              "qeema-naan"
-            ],
-            "upgradeOptions": []
           },
           {
             "id": "desserts",
@@ -288,18 +273,28 @@
     {
       "slug": "dinner-for-two",
       "name": "Artisan Starter Bundle",
-      "description": "2 Mint Sauce Pots included, plus pick 2 curries, 2 rice portions, 1 naan and 2 artisan desserts",
+      "description": "2 Pilau Rice, 1 Plain Naan and 2 Mint Sauce Pots included, plus pick 2 curries and 2 artisan desserts",
       "image": "/images/bundle-dinner-for-two.jpg",
       "range": "chilled",
       "serves": "Serves 2",
       "mainsCount": 2,
-      "sidesCount": 5,
+      "sidesCount": 2,
       "pricePence": 1999,
       "sortOrder": 2,
       "tagline": "Share something special",
       "originalPricePence": 2998,
       "config": {
         "fixedItems": [
+          {
+            "slug": "jeera-basmati-rice",
+            "label": "Pilau Rice",
+            "qty": 2
+          },
+          {
+            "slug": "butter-naan",
+            "label": "Plain Naan",
+            "qty": 1
+          },
           {
             "qty": 2,
             "slug": "mint-raita",
@@ -316,7 +311,8 @@
               "chicken-bhuna",
               "chicken-korma",
               "chicken-madras",
-              "chicken-tikka-masala"
+              "chicken-tikka-masala",
+              "garden-vegetable-curry"
             ],
             "upgradeOptions": [
               {
@@ -328,33 +324,6 @@
                 "surchargePence": 199
               }
             ]
-          },
-          {
-            "id": "rice",
-            "title": "Pick Your Rice",
-            "subtitle": "Choose 2 rice portions",
-            "requiredQty": 2,
-            "includedSlugs": [
-              "jeera-basmati-rice",
-              "basmati-rice",
-              "egg-fried-rice",
-              "garlic-fried-rice",
-              "mushroom-pulao-rice"
-            ],
-            "upgradeOptions": []
-          },
-          {
-            "id": "naan",
-            "title": "Pick Your Naan",
-            "subtitle": "Choose 1 naan",
-            "requiredQty": 1,
-            "includedSlugs": [
-              "butter-naan",
-              "garlic-naan",
-              "peshawari-naan",
-              "qeema-naan"
-            ],
-            "upgradeOptions": []
           },
           {
             "id": "desserts",
@@ -402,18 +371,28 @@
     {
       "slug": "family-table",
       "name": "The Family Feast",
-      "description": "2 Mint Sauce Pots & 2 Packs of Poppadoms included, plus pick 4 curries, 4 rice portions, 2 naans and 2 artisan desserts",
+      "description": "4 Pilau Rice, 2 Plain Naan, 2 Mint Sauce Pots and 2 Packs of Poppadoms included, plus pick 4 curries and 2 artisan desserts",
       "image": "/images/bundle-feast.jpg",
       "range": "chilled",
       "serves": "Serves 4",
       "mainsCount": 4,
-      "sidesCount": 10,
+      "sidesCount": 2,
       "pricePence": 3999,
       "sortOrder": 3,
       "tagline": "Feed the whole family",
       "originalPricePence": 5016,
       "config": {
         "fixedItems": [
+          {
+            "slug": "jeera-basmati-rice",
+            "label": "Pilau Rice",
+            "qty": 4
+          },
+          {
+            "slug": "butter-naan",
+            "label": "Plain Naan",
+            "qty": 2
+          },
           {
             "qty": 2,
             "slug": "mint-raita",
@@ -435,7 +414,8 @@
               "chicken-bhuna",
               "chicken-korma",
               "chicken-madras",
-              "chicken-tikka-masala"
+              "chicken-tikka-masala",
+              "garden-vegetable-curry"
             ],
             "upgradeOptions": [
               {
@@ -447,33 +427,6 @@
                 "surchargePence": 199
               }
             ]
-          },
-          {
-            "id": "rice",
-            "title": "Pick Your Rice",
-            "subtitle": "Choose 4 rice portions",
-            "requiredQty": 4,
-            "includedSlugs": [
-              "jeera-basmati-rice",
-              "basmati-rice",
-              "egg-fried-rice",
-              "garlic-fried-rice",
-              "mushroom-pulao-rice"
-            ],
-            "upgradeOptions": []
-          },
-          {
-            "id": "naan",
-            "title": "Pick Your Naans",
-            "subtitle": "Choose 2 naans",
-            "requiredQty": 2,
-            "includedSlugs": [
-              "butter-naan",
-              "garlic-naan",
-              "peshawari-naan",
-              "qeema-naan"
-            ],
-            "upgradeOptions": []
           },
           {
             "id": "desserts",
@@ -1006,7 +959,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Pack · 500g",
+          "label": "",
           "pricePence": 225
         }
       ],
@@ -1555,7 +1508,7 @@
       "variants": [
         {
           "id": "single",
-          "label": "Pack · 500g",
+          "label": "",
           "pricePence": 325
         }
       ],
@@ -1839,7 +1792,7 @@
         "Do not refreeze once melted."
       ],
       "servings": "",
-      "active": true,
+      "active": false,
       "inStock": true,
       "maxPerOrder": 12,
       "popularity": 0,
@@ -1996,7 +1949,7 @@
         "Do not refreeze once melted."
       ],
       "servings": "",
-      "active": true,
+      "active": false,
       "inStock": true,
       "maxPerOrder": 12,
       "popularity": 0,

@@ -49,6 +49,10 @@ async def test_0008_fixes_a_live_like_database_and_is_a_no_op_the_second_time():
         await conn.execute(
             "UPDATE bundles SET description = 'Pick any 1 chicken curry, 1 rice, 1 naan and 1 artisan dessert — or upgrade to British Lamb for +£1.99' WHERE slug = 'solo-supper'"
         )
+        others_before = {
+            r["slug"]: [st["title"] for st in json.loads(r["c"])["steps"][1:]]
+            for r in await conn.fetch("SELECT slug, config::text AS c FROM bundles WHERE slug IN ('solo-supper', 'dinner-for-two', 'family-table')")
+        }
         keep_before = await conn.fetch(
             "SELECT slug, price_pence, servings, active FROM (SELECT slug, (variants->0->>'pricePence')::int AS price_pence, servings, active FROM products) t WHERE slug IN (SELECT slug FROM products WHERE category NOT IN ('drinks','chicken','lamb','vegetarian')) ORDER BY slug"
         )
@@ -62,13 +66,8 @@ async def test_0008_fixes_a_live_like_database_and_is_a_no_op_the_second_time():
         for slug, title in (("solo-supper", "Choose Your Curry"), ("dinner-for-two", "Choose Your Curries"), ("family-table", "Choose Your Curries")):
             cfg = json.loads(await conn.fetchval("SELECT config::text FROM bundles WHERE slug = $1", slug))
             assert cfg["steps"][0]["title"] == title
-            assert [s["title"] for s in cfg["steps"][1:]] == [
-                t
-                for t in (
-                    {"solo-supper": ["Pick Your Rice", "Pick Your Naan", "Artisan Dessert"]}.get(slug)
-                    or (["Pick Your Rice", "Pick Your Naan", "Artisan Desserts"] if slug == "dinner-for-two" else ["Pick Your Rice", "Pick Your Naans", "Artisan Desserts"])
-                )
-            ]
+            # 0008 renames the curry step only; every other step keeps the title it had (the structure itself changed in 0019).
+            assert [s["title"] for s in cfg["steps"][1:]] == others_before[slug]
         assert "Pick any 1 curry," in await conn.fetchval("SELECT description FROM bundles WHERE slug = 'solo-supper'")
         # Sides, desserts and accompaniments keep their "Serves" text and prices; bundles keep their "serves".
         keep_after = await conn.fetch(

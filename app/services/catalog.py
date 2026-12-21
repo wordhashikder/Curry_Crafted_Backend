@@ -94,7 +94,7 @@ def _resolve_bundle_config(cfg: dict[str, Any] | None, by_slug: dict[str, dict[s
                 "qty": int(item.get("qty", 1)),
                 "image": p["image"] if p else "",
                 "pricePence": p["pricePence"] if p else 0,
-                "available": p["available"] if p else True,
+                "available": p["available"] if p else False,  # hidden or switched off: the bundle cannot be sold without it
             }
         )
     steps = []

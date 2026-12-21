@@ -2,7 +2,7 @@
 
 Strict scope:
   - Keeps "Pack · 500g" on all 35 matched individual curries.
-  - Restores verified container volumes on the 6 matched drinks.
+  - Leaves the 6 matched drinks without a size: the reference site shows none (superseded the earlier 275ml/330ml/500ml values, Dec 2026).
   - Sets "Pack of 4" on Poppadoms (verified by Chilled Curry Company description: "Four crispy, seasoned lentil crisps").
   - Clears unverified "Pack · 500g" label (sets to "") on the remaining 22 matched non-curries
     so no unsupported 500g weight is shown or invented.
@@ -30,13 +30,13 @@ SEED_FILE = Path(__file__).resolve().parent.parent / "seed" / "data" / "seed.jso
 # Exact approved portion/quantity updates for matched non-curry products ONLY.
 # (35 matched curries remain "Pack · 500g"; 3 extra Curry Crafted products remain untouched.)
 PORTION_UPDATES: dict[str, str] = {
-    # 6 matched drinks — restored from original verified container volumes
-    "appletiser": "Bottle · 275ml",
-    "apple-and-mango": "Bottle · 275ml",
-    "apple-and-raspberry": "Bottle · 275ml",
-    "cola-barr": "Can · 330ml",
-    "sparkling-mango": "Can · 330ml",
-    "water": "Bottle · 500ml",
+    # 6 matched drinks — the reference site shows no bottle/can size, so none is shown here either
+    "appletiser": "",
+    "apple-and-mango": "",
+    "apple-and-raspberry": "",
+    "cola-barr": "",
+    "sparkling-mango": "",
+    "water": "",
     # Verified count from Chilled Curry Company verbatim description ("Four crispy, seasoned lentil crisps")
     "popadoms": "Pack of 4",
     # 22 matched non-curries with no verified weight/quantity on reference — remove incorrect "Pack · 500g" without inventing values

@@ -146,6 +146,8 @@ async def build_quote(
                 # Structured Chilled Curry Company-style bundle: fixed staples + required steps (with upgrades) + optional add-ons.
                 for fx in cfg.get("fixedItems") or []:
                     contents.append({"productId": fx["productId"], "name": fx["name"], "qty": fx["qty"], "included": True})
+                    if not fx.get("available", True):
+                        problem = f"{fx['name']} is currently unavailable, so this bundle can't be ordered right now."
 
                 steps = cfg.get("steps") or []
                 step_counts: dict[str, int] = {st["id"]: 0 for st in steps}
