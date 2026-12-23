@@ -153,6 +153,7 @@ def admin_dto(p: Product, names: dict[int, str], frozen_enabled: bool, labels: d
         "allergens": [ALLERGENS.get(a, a) for a in p.allergens],
         "mayContain": [ALLERGENS.get(a, a) for a in (p.may_contain or [])],
         "allergenNotes": p.allergen_notes or "",
+        "foodInfoVerified": bool(p.food_info_verified),
         "storage": p.storage,
         "reheat": "\n".join(p.preparation or []),
         "related": [{"id": i, "name": names[i]} for i in p.related or [] if i in names],
@@ -434,6 +435,7 @@ async def parse_product(session: AsyncSession, body: dict[str, Any], existing: P
         "allergens": parse_allergens(body.get("allergens"), fields),
         "may_contain": parse_allergens(body.get("mayContain"), fields, key="mayContain") if "mayContain" in body else list(existing.may_contain or []) if existing else [],
         "allergen_notes": _text(body, "allergenNotes", 1000, fields, "Allergen notes") if "allergenNotes" in body else (existing.allergen_notes if existing else ""),
+        "food_info_verified": bool(_bool(body.get("foodInfoVerified"))) if "foodInfoVerified" in body else bool(existing.food_info_verified) if existing else False,
         "servings": _text(body, "servings", 80, fields, "Servings") if "servings" in body else (existing.servings if existing else ""),
         "storage": _text(body, "storage", 2000, fields, "Storage instructions"),
         "preparation": [js_trim(line) for line in _text(body, "reheat", 4000, fields, "Reheating instructions").split("\n") if js_trim(line)],
@@ -465,6 +467,9 @@ async def parse_product(session: AsyncSession, body: dict[str, Any], existing: P
             fields.setdefault("imageAlt", "Required before publication: describe the cover image.")
         if not values["ingredients"]:
             fields.setdefault("ingredients", "Add the verified ingredients before publishing.")
+    # Switching the website display on needs ingredients too, even for a draft.
+    if values["food_info_verified"] and not values["ingredients"]:
+        fields.setdefault("ingredients", "Add the ingredients before showing them on the website.")
     if fields:
         raise invalid_fields(fields)
     return values
@@ -476,7 +481,7 @@ def changes(p: Product, values: dict[str, Any]) -> dict[str, Any]:
     old_price = p.variants[0]["pricePence"] if p.variants else 0
     if values["variants"][0]["pricePence"] != old_price:
         out["pricePence"] = {"from": old_price, "to": values["variants"][0]["pricePence"]}
-    for key in ("name", "sku", "category", "range", "status", "active", "in_stock", "featured", "bestseller", "stock_tracked", "stock_qty"):
+    for key in ("name", "sku", "category", "range", "status", "active", "in_stock", "featured", "bestseller", "stock_tracked", "stock_qty", "food_info_verified"):
         if getattr(p, key) != values[key]:
             out[key] = {"from": getattr(p, key), "to": values[key]}
     edited = [k for k in values if k not in out and k != "variants" and getattr(p, k) != values[k]]

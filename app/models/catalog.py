@@ -52,6 +52,8 @@ class Product(Base):
     stock_qty: Mapped[int] = mapped_column(Integer, default=0)
     low_stock_at: Mapped[int] = mapped_column(Integer, default=5)
     allergen_notes: Mapped[str] = mapped_column(Text, default="")
+    # Staff tick this once the ingredients and allergens have been checked against the pack. Only then are they sent to the website.
+    food_info_verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
 
 class DeletedProduct(Base):

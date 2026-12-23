@@ -427,3 +427,36 @@ async def test_orders_and_rewards_still_work_for_existing_points_rows(client):
         n = len((await s.scalars(select(RewardTransaction).where(RewardTransaction.customer_id == cid))).all())
         assert n == 1
         assert (await s.scalar(select(Order.id).where(Order.customer_id == cid))) is None
+
+
+async def test_social_links_are_validated_saved_and_published(client):
+    """Admin can set the footer's social links: https links on each platform's own domain, blanks allowed, other contact data untouched."""
+    from app.core.config import get_settings
+
+    get_settings.cache_clear()
+    a = await admin(client)
+    base = {"email": "hello@currycrafted.co.uk", "phone": "+44 1923 000000", "address": "Unit 1, Test Park, Watford", "hours": "Mon-Fri 9am-5pm"}
+    overview = (await a.call("GET", "/api/admin/business-settings")).json()["general"]
+    assert overview["social"] == {"facebook": "", "instagram": "", "tiktok": "", "x": "", "youtube": ""}
+
+    bad = await a.call("PUT", "/api/admin/business-settings/general", {**base, "social": {
+        "facebook": "http://www.facebook.com/curry", "instagram": "https://evil.example/instagram.com/x", "tiktok": "javascript:alert(1)",
+        "x": "https://user:pw@x.com/curry", "youtube": "https://www.youtube.com/@curry crafted"}})
+    assert bad.status_code == 422 and {"facebook", "instagram", "tiktok", "x", "youtube"} <= set(bad.json()["fields"])
+    assert (await a.call("PUT", "/api/admin/business-settings/general", {**base, "social": "nope"})).status_code == 422
+    # a failed save changes nothing
+    assert (await Browser(client).call("GET", "/api/config")).json()["config"]["contact"].get("social", {}).get("facebook", "") == ""
+
+    ok = await a.call("PUT", "/api/admin/business-settings/general", {**base, "social": {
+        "facebook": "  https://www.facebook.com/currycrafted ", "instagram": "instagram.com/currycrafted/", "tiktok": "", "x": "https://twitter.com/currycrafted#top", "youtube": ""}})
+    assert ok.status_code == 200
+    saved = ok.json()["general"]["social"]
+    assert saved == {"facebook": "https://www.facebook.com/currycrafted", "instagram": "https://instagram.com/currycrafted/", "tiktok": "", "x": "https://twitter.com/currycrafted", "youtube": ""}
+    public = (await Browser(client).call("GET", "/api/config")).json()["config"]["contact"]
+    assert public["social"] == saved and public["email"] == "hello@currycrafted.co.uk"
+
+    # an older form that sends no "social" key leaves the saved links alone; an explicit blank clears one link
+    assert (await a.call("PUT", "/api/admin/business-settings/general", {**base, "phone": "+44 1923 111111"})).status_code == 200
+    assert (await Browser(client).call("GET", "/api/config")).json()["config"]["contact"]["social"] == saved
+    cleared = await a.call("PUT", "/api/admin/business-settings/general", {**base, "social": {**saved, "facebook": ""}})
+    assert cleared.status_code == 200 and cleared.json()["general"]["social"]["facebook"] == "" and cleared.json()["general"]["social"]["instagram"] == saved["instagram"]

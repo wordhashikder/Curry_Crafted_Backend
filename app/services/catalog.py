@@ -14,6 +14,37 @@ DRINK_CATEGORY = "drinks"
 MAIN_CATEGORIES = ["chicken", "lamb", "vegetarian"]
 
 
+# How each allergen is worded on the website: the Chilled Curry Company's own list of the 14 major allergens.
+ALLERGEN_WEBSITE_LABELS: dict[str, str] = {
+    "gluten": "Cereals containing gluten",
+    "crustaceans": "Crustaceans",
+    "eggs": "Eggs",
+    "fish": "Fish",
+    "peanuts": "Peanuts",
+    "soya": "Soybeans",
+    "milk": "Milk",
+    "nuts": "Nuts",
+    "celery": "Celery",
+    "mustard": "Mustard",
+    "sesame": "Sesame seeds",
+    "sulphites": "Sulphur dioxide and sulphites",
+    "lupin": "Lupin",
+    "molluscs": "Molluscs",
+}
+
+
+def food_information(p: Product) -> dict[str, Any] | None:
+    """Ingredients and allergens for the product page, only for a product staff have checked against the pack and switched on."""
+    if not p.food_info_verified or not (p.ingredients or "").strip():
+        return None
+    return {
+        "ingredients": p.ingredients,
+        "contains": [ALLERGEN_WEBSITE_LABELS.get(a, a) for a in p.allergens or []],
+        "mayContain": [ALLERGEN_WEBSITE_LABELS.get(a, a) for a in p.may_contain or []],
+        "notes": p.allergen_notes or "",
+    }
+
+
 def product_dto(p: Product) -> dict[str, Any]:
     dto: dict[str, Any] = {
         "id": p.id,
@@ -46,6 +77,9 @@ def product_dto(p: Product) -> dict[str, Any]:
         "related": list(p.related or []),
         "addons": list(p.addons or []),
     }
+    info = food_information(p)
+    if info:
+        dto["foodInformation"] = info
     if p.stock_tracked:
         # Never let a basket ask for more than is left.
         dto["maxPerOrder"] = max(0, min(p.max_per_order, p.stock_qty))

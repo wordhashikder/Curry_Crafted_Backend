@@ -7,6 +7,7 @@ Saves change only the keys listed here; every other part of store_config is kept
 """
 
 from typing import Any
+from urllib.parse import urlsplit
 
 from sqlalchemy import text as sql_text
 
@@ -20,11 +21,51 @@ from app.services.settings import STORE_CONFIG_KEY, read_frozen_state, write_set
 from app.utils.coerce import EMAIL_RE, js_trim, whole
 from app.utils.dates import iso
 
+# Social profiles shown in the website footer: key -> (label, the domains a link for it may point to). A link is optional; a blank one
+# is not shown. Only https links on the platform's own domain are accepted, so a typo or a wrong paste cannot put a stray link on the site.
+SOCIAL_PLATFORMS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "facebook": ("Facebook", ("facebook.com", "fb.com", "fb.me")),
+    "instagram": ("Instagram", ("instagram.com",)),
+    "tiktok": ("TikTok", ("tiktok.com",)),
+    "x": ("X", ("x.com", "twitter.com")),
+    "youtube": ("YouTube", ("youtube.com", "youtu.be")),
+}
+SOCIAL_MAX_LEN = 300
+
+
+def _social(config: dict[str, Any]) -> dict[str, str]:
+    saved = config.get("contact", {}).get("social")
+    saved = saved if isinstance(saved, dict) else {}
+    return {k: v if isinstance(v := saved.get(k), str) else "" for k in SOCIAL_PLATFORMS}
+
+
+def _clean_social_url(key: str, raw: Any) -> str:
+    """The tidy https link for one platform, "" when left blank. Raises ValueError with a message the admin can act on."""
+    label, domains = SOCIAL_PLATFORMS[key]
+    v = js_trim(raw) if isinstance(raw, str) else ""
+    if not v:
+        return ""
+    if len(v) > SOCIAL_MAX_LEN or any(ch.isspace() for ch in v):
+        raise ValueError(f"Enter the {label} link without spaces, up to {SOCIAL_MAX_LEN} characters.")
+    if "://" not in v:
+        v = f"https://{v}"
+    try:
+        parts = urlsplit(v)
+        host = (parts.hostname or "").lower()
+        _ = parts.port  # raises ValueError for a malformed port
+    except ValueError:
+        raise ValueError(f"Enter a valid {label} link, for example https://www.{domains[0]}/yourpage.") from None
+    if parts.scheme != "https" or parts.username or parts.password or not host:
+        raise ValueError(f"Enter a secure {label} link that starts with https://")
+    if not any(host == d or host.endswith(f".{d}") for d in domains):
+        raise ValueError(f"That is not a {label} address. It should be on {domains[0]}.")
+    return parts._replace(fragment="").geturl()
+
 
 def _general(config: dict[str, Any]) -> dict[str, Any]:
     c = config.get("contact", {})
     s = get_settings()
-    return {"email": c.get("email", ""), "phone": c.get("phone", ""), "address": c.get("address", ""), "hours": c.get("hours", ""), "website": s.public_site_url or "", "currency": "GBP", "timezone": "Europe/London"}
+    return {"email": c.get("email", ""), "phone": c.get("phone", ""), "address": c.get("address", ""), "hours": c.get("hours", ""), "social": _social(config), "website": s.public_site_url or "", "currency": "GBP", "timezone": "Europe/London"}
 
 
 def _collection(config: dict[str, Any]) -> dict[str, Any]:
@@ -99,10 +140,23 @@ async def save_general(ctx: Ctx, staff: Staff, body: dict[str, Any]) -> dict[str
     _text(body, "phone", "Phone", 3, 60, fields, out)
     _text(body, "address", "Address", 3, 300, fields, out)
     _text(body, "hours", "Customer care hours", 3, 200, fields, out)
+    # Social links are optional in the request so an older form that does not send them leaves the saved links untouched.
+    if "social" in body:
+        sent = body["social"]
+        if not isinstance(sent, dict):
+            fields["social"] = "Social links must be sent as a list of links."
+        else:
+            social: dict[str, str] = {}
+            for key in SOCIAL_PLATFORMS:
+                try:
+                    social[key] = _clean_social_url(key, sent.get(key))
+                except ValueError as e:
+                    fields[key] = str(e)
+            out["social"] = social
     if fields:
         raise invalid_fields(fields)
     await _save(ctx, staff, "general", {"contact": out})
-    return {"general": {**_general(ctx.config), **out}}
+    return {"general": {**_general(ctx.config), **out, "social": out.get("social", _social(ctx.config))}}
 
 
 async def save_collection(ctx: Ctx, staff: Staff, body: dict[str, Any]) -> dict[str, Any]:

@@ -174,6 +174,9 @@ async def test_validation_messages(client):
     # Publishing needs a cover image, its alt text and the ingredients.
     r = await b.call("POST", "/api/admin/products", form(image="", gallery=[], imageAlt="", ingredients=""))
     assert r.status_code == 422 and {"image", "imageAlt", "ingredients"} <= set(r.json()["fields"])
+    # Switching the website display on needs the ingredients even for a draft.
+    r = await b.call("POST", "/api/admin/products", form(status="draft", ingredients="", foodInfoVerified=True))
+    assert r.status_code == 422 and "ingredients" in r.json()["fields"]
     # A draft can be saved without them.
     r = await b.call("POST", "/api/admin/products", form(status="draft", image="", gallery=[], imageAlt="", ingredients="", price=0))
     assert r.status_code == 201
@@ -345,3 +348,44 @@ async def test_pack_size_default_applies_to_curries_only_never_to_drinks(client)
     finally:
         for pid in created:
             await b.call("DELETE", f"/api/admin/products/{pid}")
+
+
+async def test_food_information_reaches_the_website_only_when_staff_switch_it_on(client):
+    """Ingredients and allergens are saved either way, but only a product staff have checked and switched on sends them to the website."""
+    b = await admin(client)
+    r = await b.call(
+        "POST", "/api/admin/products", form(name="Food info curry", allergens="Milk, Gluten, Soya", mayContain="Nuts, Sesame", allergenNotes="Made in a kitchen that handles nuts.")
+    )
+    assert r.status_code == 201, r.json()
+    created = r.json()["product"]
+    assert created["foodInfoVerified"] is False
+    assert "foodInformation" not in (await public_products(client))[created["slug"]]
+
+    on = await b.call(
+        "PUT",
+        f"/api/admin/products/{created['id']}",
+        form(
+            name="Food info curry",
+            sku=created["sku"],
+            allergens="Milk, Gluten, Soya",
+            mayContain="Nuts, Sesame",
+            allergenNotes="Made in a kitchen that handles nuts.",
+            foodInfoVerified=True,
+        ),
+    )
+    assert on.status_code == 200, on.json()
+    assert on.json()["product"]["foodInfoVerified"] is True
+    info = (await public_products(client))[created["slug"]]["foodInformation"]
+    assert info == {
+        "ingredients": "Chicken, **cream (milk)**, spices.",
+        "contains": ["Milk", "Cereals containing gluten", "Soybeans"],
+        "mayContain": ["Nuts", "Sesame seeds"],
+        "notes": "Made in a kitchen that handles nuts.",
+    }
+
+    # A save that does not mention the switch leaves it alone; switching off removes the information again.
+    again = await b.call("PUT", f"/api/admin/products/{created['id']}", form(name="Food info curry", sku=created["sku"], allergens="Milk, Gluten, Soya"))
+    assert again.json()["product"]["foodInfoVerified"] is True
+    off = await b.call("PUT", f"/api/admin/products/{created['id']}", form(name="Food info curry", sku=created["sku"], allergens="Milk, Gluten, Soya", foodInfoVerified=False))
+    assert off.json()["product"]["foodInfoVerified"] is False
+    assert "foodInformation" not in (await public_products(client))[created["slug"]]
